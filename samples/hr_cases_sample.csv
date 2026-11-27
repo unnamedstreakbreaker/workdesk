@@ -1,0 +1,6 @@
+DM Name,DM Mail,Employee Name,Emp ID,Employee Mail,SPOC Name,SPOC Mail,Status,Action Pending,Due Date,Send Time,Location
+Ravi,ravi.dm@company.com,Anil Kumar,100234,anil.kumar@company.com,Meena,meena.spoc@company.com,Pending,Submit access review form,2026-11-30,,Hyderabad
+Priya,priya.dm@company.com,Sneha Rao,100567,sneha.rao@company.com,Meena,meena.spoc@company.com,Completed,,,,Chennai
+Kiran,kiran.dm@company.com,Mahesh Varma,100912,mahesh.varma@company.com,Arjun,arjun.spoc@company.com,Pending,Update project allocation in portal,2026-12-02,2026-11-28 09:30,Pune
+Lakshmi,lakshmi.dm@company.com,Divya Reddy,101045,divya.reddy@company.com,Arjun,arjun.spoc@company.com,On hold,Share relieving documents,2026-12-05,,Bengaluru
+Suresh,suresh.dm@company.com,Farhan Ali,101233,farhan.ali@company.com,Meena,meena.spoc@company.com,Pending,Complete mandatory POSH training,2026-12-01,,Hyderabad
