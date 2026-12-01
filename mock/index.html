@@ -434,6 +434,44 @@ button.danger{color:light-dark(#b91c1c,#fca5a5)}
 .swc.on{outline:2px solid var(--t);outline-offset:-2px}
 .src .inc{display:flex;align-items:center}.src .inc input{width:20px;height:20px;accent-color:var(--t);box-shadow:none;padding:0}
 .src.off{opacity:.55}
+
+/* automations, lists, follow-ups, sync */
+.aul{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.aulist{display:grid;gap:12px}
+.auc{padding:14px 16px;display:grid;gap:10px}.auc.paused{opacity:.65}
+.auh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.auh b{font-size:16px;font-weight:600;display:block}.auh small{color:var(--mute);font-size:13px}
+.aum{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13px;color:var(--mute)}.aum .av{width:22px;height:22px;font-size:11px;vertical-align:middle}
+.sw2{position:relative;width:44px;height:26px;flex:none;cursor:pointer}.sw2 input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}
+.sw2 span{position:absolute;inset:0;border-radius:999px;background:light-dark(#cbd5e1,#334155);transition:background .2s}.sw2 span::after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;top:3px;left:3px;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.sw2 input:checked+span{background:var(--t)}.sw2 input:checked+span::after{transform:translateX(18px)}.sw2 input:focus-visible+span{outline:3px solid var(--t2);outline-offset:2px}
+.calh{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cwh{font-size:12px;color:var(--mute);text-align:center;padding:4px 0;font-weight:600}
+.cd{min-height:58px;padding:6px;border-radius:10px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;font-size:13px;font-weight:600;box-shadow:none;border:1px solid var(--line)!important;background:light-dark(#fff,#16222a)!important}
+.cd.e{border:0!important;background:transparent!important}
+.cd.wk{background:light-dark(#f1f5f9,#111b20)!important;color:var(--mute)}
+.cd.td{outline:2px solid var(--t);outline-offset:-2px}.cd.sel{background:light-dark(color-mix(in srgb,var(--t) 12%,#fff),#0f2e2b)!important}
+.cd.busy span:first-child::after{content:" •";color:#dc2626}
+.dots{display:flex;gap:3px;flex-wrap:wrap;align-items:center}.dots i,.kdot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.dots b{font-size:10px;color:var(--mute)}
+i.run,.kdot.run{background:var(--t)}i.fu,.kdot.fu{background:#f59e0b}i.one,.kdot.one{background:#3b82f6}.kdot.wkd{background:light-dark(#cbd5e1,#334155)}
+.ri .kdot{width:12px;height:12px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:12.5px;color:var(--mute)}.legend span{display:flex;align-items:center;gap:6px}
+.tips ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:14px}.tips li.bad{color:light-dark(#b45309,#fcd34d)}.tips li.good{color:light-dark(#15803d,#86efac)}
+.preview-runs{font-size:13.5px;color:var(--mute);padding:10px 12px;border-radius:10px;background:light-dark(#f6f8fa,#111b20)}.preview-runs b{color:var(--ink);font-weight:600}
+#audlg .mbox{display:grid;gap:10px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sync{font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:999px;white-space:nowrap;background:light-dark(#f1f5f9,#1b2a31);color:var(--mute)}
+.sync.ok{background:light-dark(#dcfce7,#0f2e1a);color:light-dark(#15803d,#86efac)}.sync.ok::before{content:"● "}
+.edf{padding:14px 16px}
+.formbox{margin-top:12px;padding:14px;border-radius:14px;border:1px solid light-dark(color-mix(in srgb,var(--t) 30%,#fff),#24343b);background:light-dark(color-mix(in srgb,var(--t) 4%,#fff),#16222a)}
+#mList{max-width:200px}
+a.rib{text-decoration:none;color:var(--ink)}
+@media(max-width:1180px){.aul{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.g3{grid-template-columns:minmax(0,1fr)}.cd{min-height:44px;padding:4px}.sync{display:none}}
+
+.aum>span{display:inline-flex;align-items:center;gap:6px}
+@media(max-width:900px){.shell{align-content:start}.side{align-self:start}}
 </style>
 </head>
 <body>
@@ -448,6 +486,7 @@ button.danger{color:light-dark(#b91c1c,#fca5a5)}
   <symbol id="i-admin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
   <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5M12 7v5l3 2"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
 </svg>
 <div class="shell">
@@ -457,6 +496,7 @@ button.danger{color:light-dark(#b91c1c,#fca5a5)}
     <nav class="navl" aria-label="Main">
       <a href="#home" data-v="home"><svg><use href="#i-home"/></svg><span>Dashboard</span></a>
       <a href="#mailer" data-v="mailer"><svg><use href="#i-mail"/></svg><span>Mailer &amp; Meetings</span></a>
+      <a href="#auto" data-v="auto"><svg><use href="#i-auto"/></svg><span>Automations</span></a>
       <a href="#newsletter" data-v="newsletter"><svg><use href="#i-news"/></svg><span>Newsletter Studio</span></a>
       <a href="#tracker" data-v="tracker"><svg><use href="#i-task"/></svg><span>Team Tracker</span></a>
       <a href="#admin" data-v="admin"><svg><use href="#i-admin"/></svg><span>Admin</span></a>
@@ -471,7 +511,7 @@ button.danger{color:light-dark(#b91c1c,#fca5a5)}
   <main class="main">
     <header class="top glass">
       <div><h2 id="vTitle">Dashboard</h2><p id="vSub"></p></div>
-      <div class="topr topwrap"><span class="datec neu" id="today"></span><span class="stack"><span class="av">A</span><span class="av b">R</span></span><button class="ib" id="setBtn" aria-label="Appearance settings" aria-expanded="false" aria-controls="setPop" title="Appearance"><svg><use href="#i-gear"/></svg></button>
+      <div class="topr topwrap"><span class="sync m" id="sync">This browser only</span><span class="datec neu" id="today"></span><span class="stack"><span class="av">A</span><span class="av b">R</span></span><button class="ib" id="setBtn" aria-label="Appearance settings" aria-expanded="false" aria-controls="setPop" title="Appearance"><svg><use href="#i-gear"/></svg></button>
         <div class="pop glass" id="setPop" hidden role="dialog" aria-label="Appearance">
           <div><h4>Mode</h4><div class="seg" data-pref="mode"><button data-k="light">Light</button><button data-k="dark">Dark</button><button data-k="system">System</button></div></div>
           <div><h4>Accent colour</h4><div class="sw" data-pref="acc" id="accSw"></div></div>
@@ -518,6 +558,7 @@ button.danger{color:light-dark(#b91c1c,#fca5a5)}
       <div class="mfoot"><span id="cTask"></span><span id="cOver"></span></div>
     </a>
 
+    <div class="panel glass s12"><h3>Monthly automations <a href="#auto">Manage</a></h3><div class="rl" id="homeAu"></div></div>
     <div class="panel glass s12"><h3>Upcoming mailers <a href="#mailer">Open Mailer</a></h3><div class="oblist" id="homeOb"></div></div>
     <div class="panel glass s5 rem"><h3>Upcoming reminders <a href="#tracker">View board</a></h3><div class="rl" id="homeRem"></div></div>
     <div class="panel glass s4 act"><h3>Recent activity</h3><ul class="feed" id="feed"></ul></div>
@@ -530,7 +571,7 @@ button.danger{color:light-dark(#b91c1c,#fca5a5)}
   <div class="tool glass">
     <div class="tl">
       <div class="step"><h3><span class="n">1</span>Recipients file</h3>
-        <div class="row"><label class="filebtn">Choose CSV…<input type="file" id="mFile" accept=".csv,text/csv"></label><button id="mSample">Use sample</button><span class="note" id="mName"></span></div>
+        <div class="row"><label class="filebtn">Choose CSV…<input type="file" id="mFile" accept=".csv,text/csv"></label><button id="mSample">Use sample</button><select id="mList" aria-label="Use a saved list" class="vsel"></select><button id="mSave">Save as list</button><span class="note" id="mName"></span></div>
         <div class="scroll" id="mWrap"><table id="mTbl"></table></div>
       </div>
       <div class="step"><h3><span class="n">2</span>What to send</h3>
@@ -550,6 +591,8 @@ button.danger{color:light-dark(#b91c1c,#fca5a5)}
         </div>
         <label class="check"><input type="checkbox" id="mCol" checked>Use the row's own SendTime when it has one</label>
         <label class="check"><input type="checkbox" id="mRev">Open each in Outlook for review first</label>
+        <label class="check"><input type="checkbox" id="mFu">Schedule a follow-up if the action is still pending</label>
+        <div class="g2" id="mFuBox" hidden><div><label class="l" for="mFuDays">Send it after</label><select id="mFuDays"><option value="2">2 days</option><option value="3" selected>3 days</option><option value="5">5 days</option><option value="7">1 week</option></select></div><div><label class="l" for="mFuTpl">Follow-up template</label><select id="mFuTpl"></select></div></div>
       </div>
       <button class="p" id="mGo">Send / Schedule</button>
     </div>
@@ -566,13 +609,41 @@ button.danger{color:light-dark(#b91c1c,#fca5a5)}
   </div>
 </section>
 
+<!-- AUTOMATIONS -->
+<section class="view" id="v-auto">
+  <div class="tbar glass"><span class="note">Each automation sends a template to a saved recipient list every month, then follows up on anyone whose action is still pending.</span><button class="p" id="auNew"><svg width="18" height="18"><use href="#i-plus"/></svg>New automation</button></div>
+  <div class="adm aul">
+    <div class="panel glass"><h3>Automations</h3><div class="aulist" id="auList"></div></div>
+    <div class="panel glass">
+      <h3 class="calh"><span>Send slots</span><span class="row" style="gap:6px"><button class="sm" id="calPrev" aria-label="Previous month">‹</button><b id="calMn" style="min-width:130px;text-align:center;font-size:15px"></b><button class="sm" id="calNext" aria-label="Next month">›</button></span></h3>
+      <div class="cal" id="cal"></div>
+      <div class="legend"><span><i class="kdot run"></i>Automation run</span><span><i class="kdot fu"></i>Follow-up</span><span><i class="kdot one"></i>Scheduled mail</span><span><i class="kdot wkd"></i>Weekend</span></div>
+      <h4 class="sub">Slot advice</h4><div class="tips" id="slotTips"></div>
+      <h4 class="sub">On the selected day</h4><div class="rl" id="calDay"></div>
+    </div>
+  </div>
+</section>
+
 <!-- NEWSLETTER -->
 <section class="view" id="v-newsletter">
   <div class="tool glass">
     <div class="tl">
       <div class="step"><h3><span class="n">1</span>Sources</h3>
-        <div class="row"><label class="filebtn fp">Upload ZIP…<input type="file" id="nZip" accept=".zip,application/zip"></label><label class="filebtn">Add files…<input type="file" id="nFile" multiple accept=".txt,.eml,.pdf,.md,.csv,.html,text/plain,application/pdf,message/rfc822,text/csv"></label><button id="nPaste">Paste a mail</button><button id="nSampleZip">Load sample pack</button></div>
-        <p class="note" style="margin:8px 0 0">A ZIP can hold mails (.eml), PDFs, notes (.txt, .md) and figures (.csv). Name figure files by year, like hr_metrics_2025.csv, or use one CSV with a column per year.</p>
+        <div class="row"><label class="filebtn fp">Upload ZIP…<input type="file" id="nZip" accept=".zip,application/zip"></label><label class="filebtn">Add files…<input type="file" id="nFile" multiple accept=".txt,.eml,.pdf,.md,.csv,.html,.docx,.xlsx,.xls"></label><button id="nPaste">Paste a mail</button><button id="nForm">Fill in a form</button><button id="nSampleZip">Load sample pack</button></div>
+        <p class="note" style="margin:8px 0 0">A ZIP can hold mails (.eml), PDFs, Word (.docx), Excel (.xlsx), notes (.txt, .md) and figures (.csv). Name figure files by year, like hr_metrics_2025.csv, or use one sheet with a column per year.</p>
+        <details class="fmt"><summary>Prescribed input format</summary>
+<p class="note" style="margin:6px 0">Fill one row per item in Excel or CSV with these columns. Word files can use "Section:" and "Title:" lines before each item.</p>
+<pre id="nFmt">Section,Title,Details
+Highlights,Q4 delivery wins,"The release went live with zero P1 defects..."
+People,Five new faces in Topaz COE,"We welcome five engineers..."
+Events,Wellness week recap,"Over 300 colleagues joined..."
+Announcements,Mindfulness hour,"Starts in December, every first Friday..."</pre>
+<button class="sm" id="nFmtCopy">Copy format</button></details>
+        <div id="formBox" class="formbox" hidden>
+          <div class="g2"><div><label class="l" for="fSec">Section</label><select id="fSec"><option>Highlights</option><option>People</option><option>Achievements</option><option>Projects</option><option>Events</option><option>Announcements</option><option>Other</option></select></div><div><label class="l" for="fTitle">Title</label><input id="fTitle" placeholder="Headline"></div></div>
+          <label class="l" for="fBody">Details</label><textarea id="fBody" style="min-height:90px" placeholder="What happened, who was involved, what is next"></textarea>
+          <div class="row" style="margin-top:8px"><button class="sm p" id="fSave">Add to newsletter</button><button class="sm" id="fCancel">Cancel</button><input type="hidden" id="fIdx"></div>
+        </div>
         <div id="pasteBox" hidden><textarea id="nText" placeholder="Paste the mail text here. The first line becomes the headline."></textarea><div class="row" style="margin-top:6px"><button class="sm p" id="nAdd">Add source</button><button class="sm" id="nCancel">Cancel</button></div></div>
         <p class="note" id="nCount" style="margin:10px 0 0;font-weight:600"></p>
         <div class="srcs" id="nSrcs"></div>
@@ -722,10 +793,27 @@ Your case is {Status}. Pending: {ActionPending}.</pre>
     </div>
   </div>
 </div></div>
+<div class="dialog" id="audlg" role="dialog" aria-modal="true" aria-labelledby="auH"><div class="dbox glass mbox">
+  <div class="mdh"><h3 id="auH">New automation</h3><button class="ib" id="auX" aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div><label class="l" for="eAN" style="margin-top:0">Name</label><input id="eAN" placeholder="e.g. Monthly pending-action reminders"></div>
+  <div class="g2"><div><label class="l" for="eAT">Template</label><select id="eAT"></select></div><div><label class="l" for="eAL">Recipient list</label><select id="eAL"></select></div></div>
+  <div><label class="l">Runs every month on</label><div class="seg segw" id="eAR"><button data-k="first-work">First working day</button><button data-k="day">A date</button><button data-k="nth">A weekday</button><button data-k="last-work">Last working day</button></div></div>
+  <div class="g2"><div id="eADayW"><label class="l" for="eADay">Day of month</label><input type="number" id="eADay" min="1" max="31"></div>
+    <div id="eANthW" class="g2" style="gap:8px"><div><label class="l" for="eAN2">Which</label><select id="eAN2"><option value="1">First</option><option value="2">Second</option><option value="3">Third</option><option value="4">Fourth</option></select></div><div><label class="l" for="eAWd">Day</label><select id="eAWd"><option value="1">Mon</option><option value="2">Tue</option><option value="3">Wed</option><option value="4">Thu</option><option value="5">Fri</option></select></div></div>
+    <div><label class="l" for="eATime">Time</label><input type="time" id="eATime" step="900"></div></div>
+  <p class="note" style="margin:0">A date that falls on a weekend moves to the nearest working day.</p>
+  <label class="check"><input type="checkbox" id="eAFu">Send follow-ups while the action is still pending</label>
+  <div class="g3" id="eAFuBox"><div><label class="l" for="eAFuD">Every</label><select id="eAFuD"><option value="2">2 days</option><option value="3">3 days</option><option value="5">5 days</option><option value="7">1 week</option></select></div><div><label class="l" for="eAFuM">Up to</label><select id="eAFuM"><option value="1">1 follow-up</option><option value="2">2 follow-ups</option><option value="3">3 follow-ups</option></select></div><div><label class="l" for="eAFuT">Template</label><select id="eAFuT"></select></div></div>
+  <div class="g2"><div><label class="l" for="eAO">Owner</label><select id="eAO"></select></div><div style="display:flex;align-items:flex-end"><label class="check" style="margin:0 0 10px"><input type="checkbox" id="eAAct">Active</label></div></div>
+  <div class="preview-runs" id="eAPrev"></div>
+  <div class="row" style="justify-content:flex-end"><button id="auCancel">Cancel</button><button class="p" id="auSave">Save automation</button></div>
+</div></div>
 <div class="toast glass" id="toast"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -739,9 +827,9 @@ function log(msg){feed.unshift({t:Date.now(),msg});feed=feed.slice(0,8);store.se
 const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
 
 /* ---------- routing ---------- */
-const views=['home','mailer','newsletter','tracker','admin'];
-const VT={home:['Dashboard','Mail runs, newsletters and team tasks at a glance'],mailer:['Mailer & Meetings','Sample data · nothing is sent from this mock'],newsletter:['Newsletter Studio','Build a newsletter from a ZIP of mails, PDFs and figures, then refine it with Claude'],tracker:['Team Tracker','Shared board for Aashriha and Revati'],admin:['Admin','Templates, variables and CSV checks used across WorkDesk']};
-function route(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'home';views.forEach(x=>$('v-'+x).classList.toggle('on',x==v));document.querySelectorAll('.navl a').forEach(a=>a.classList.toggle('on',a.dataset.v==v));$('vTitle').textContent=VT[v][0];$('vSub').textContent=VT[v][1];if(v=='home')renderHome();window.scrollTo(0,0)}
+const views=['home','mailer','auto','newsletter','tracker','admin'];
+const VT={home:['Dashboard','Mail runs, newsletters and team tasks at a glance'],mailer:['Mailer & Meetings','Sample data · nothing is sent from this mock'],newsletter:['Newsletter Studio','Build a newsletter from a ZIP of mails, PDFs and figures, then refine it with Claude'],tracker:['Team Tracker','Shared board for Aashriha and Revati'],auto:['Automations','Monthly triggers, saved recipient lists, follow-ups and send slots'],admin:['Admin','Templates, variables and CSV checks used across WorkDesk']};
+function route(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'home';views.forEach(x=>$('v-'+x).classList.toggle('on',x==v));document.querySelectorAll('.navl a').forEach(a=>a.classList.toggle('on',a.dataset.v==v));$('vTitle').textContent=VT[v][0];$('vSub').textContent=VT[v][1];if(v=='home')renderHome();if(v=='auto')auRender();window.scrollTo(0,0)}
 addEventListener('hashchange',route);
 
 /* ---------- COLOURS ---------- */
@@ -844,8 +932,10 @@ $('mGo').addEventListener('click',()=>{
   $('dlgT').textContent='Confirm';$('dlgMsg').textContent=$('mRev').checked?`${ok.length} ${noun} will open in Outlook for review${skip?`, ${skip} skipped`:''}.`:mType=='meet'?`${ok.length} meeting invites will be sent${skip?`, ${skip} skipped`:''}.`:`${ok.length-sch} sent now, ${sch} scheduled${skip?`, ${skip} skipped (status or address)`:''}.`;
   pending=()=>{
     const items=ch.map(({r,c})=>{if(!c.ok)return{to:c.to||r.empname||'(row)',s:`Skipped · ${c.why}`,k:'m'};const w=rT(r);if($('mRev').checked)return{to:c.to,s:'Opened for review',k:'k'};if(mType=='meet')return{to:c.to,s:`Invite ${fmt(w||g)}`,k:''};return{to:c.to,s:w?`Scheduled ${fmt(w)}`:'Sent',k:w?'':'k'}});
-    const subj=$('mSubj').value,body=$('mBody').value,rev=$('mRev').checked;
-    ok.forEach(({r,c})=>{const w=rT(r),at=mType=='meet'?(w||g):w;outbox.unshift({id:newId(),type:mType,tpl:mT.name,name:r.empname||'',to:c.to,cc:c.cc,subject:fill(subj,r),html:bodyHTML(body,r),when:at?at.getTime():Date.now(),st:rev?'Review':mType=='meet'?'Invite':w?'Scheduled':'Sent',dur:mType=='meet'?$('mDur').value:'',loc:mType=='meet'?$('mLoc').value:''})});
+    const subj=$('mSubj').value,body=$('mBody').value,rev=$('mRev').checked;let fuN=0;
+    ok.forEach(({r,c})=>{const w=rT(r),at=mType=='meet'?(w||g):w;outbox.unshift({id:newId(),type:mType,tpl:mT.name,name:r.empname||'',to:c.to,cc:c.cc,subject:fill(subj,r),html:bodyHTML(body,r),when:at?at.getTime():Date.now(),st:rev?'Review':mType=='meet'?'Invite':w?'Scheduled':'Sent',dur:mType=='meet'?$('mDur').value:'',loc:mType=='meet'?$('mLoc').value:'',row:r});
+      if($('mFu').checked&&mType=='mail'&&!rev){const ft=lib.find(t=>t.id==$('mFuTpl').value);const x=ft&&makeFollowUp(ft,r,(at?at.getTime():Date.now())+(+$('mFuDays').value)*864e5,1,outbox[0].id);if(x){outbox.unshift(x);fuN++}}});
+    if(fuN)toast(`${fuN} follow-up${fuN>1?'s':''} scheduled`);
     if(skip)toast(`${skip} row${skip>1?'s':''} skipped (status or address)`);obSave();
     if(mType=='meet')stats.inv=(stats.inv||0)+ok.length;else stats.mail+=ok.length;store.set('stats2',stats);log(`${ok.length} ${mType=='meet'?'meeting invites':'mails'} queued with "${mT.name}"`);toast('Done - see the Outbox');
   };
@@ -857,10 +947,10 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape')$('no').click()});
 
 /* ---------- NEWSLETTER ---------- */
 const S_STORIES=[
- {name:'Q4 delivery wins.eml',type:'EML',title:'Q4 delivery wins',text:'The CMA CGM release went live on schedule with zero P1 defects in the first week. The team closed 46 stories across two sprints and cut the average review time from three days to one. Special thanks to everyone who covered the weekend cutover.'},
- {name:'New joiners.eml',type:'EML',title:'Five new faces in Topaz COE',text:'We welcome five engineers to the COE this month, joining the RAG and agentic AI tracks. They start with a two-week ramp-up on LangChain, Spring AI and our internal evaluation harness. Say hello on the team channel and help them settle in.'},
- {name:'AI guild notes.txt',type:'TXT',title:'AI guild: what we are building',text:'The guild demoed an L1 support agent that resolves password and access tickets without hand-off. Next month the focus moves to a market signal agent and a reusable invoice validator. Anyone can join the Thursday build hour to pair on these.'},
- {name:'Wellness week recap.pdf',type:'PDF',title:'Wellness week recap',text:'Over 300 colleagues joined the yoga, nutrition and mental health sessions during wellness week. The most requested follow-up was a monthly mindfulness hour, which starts in December. Thank you to the wellness champions who ran every session.'}];
+ {name:'Q4 delivery wins.eml',type:'EML',sec:'Highlights',title:'Q4 delivery wins',text:'The CMA CGM release went live on schedule with zero P1 defects in the first week. The team closed 46 stories across two sprints and cut the average review time from three days to one. Special thanks to everyone who covered the weekend cutover.'},
+ {name:'New joiners.eml',type:'EML',sec:'People',title:'Five new faces in Topaz COE',text:'We welcome five engineers to the COE this month, joining the RAG and agentic AI tracks. They start with a two-week ramp-up on LangChain, Spring AI and our internal evaluation harness. Say hello on the team channel and help them settle in.'},
+ {name:'AI guild notes.txt',type:'TXT',sec:'Projects',title:'AI guild: what we are building',text:'The guild demoed an L1 support agent that resolves password and access tickets without hand-off. Next month the focus moves to a market signal agent and a reusable invoice validator. Anyone can join the Thursday build hour to pair on these.'},
+ {name:'Wellness week recap.pdf',type:'PDF',sec:'Events',title:'Wellness week recap',text:'Over 300 colleagues joined the yoga, nutrition and mental health sessions during wellness week. The most requested follow-up was a monthly mindfulness hour, which starts in December. Thank you to the wellness champions who ran every session.'}];
 const S_DATA={'hr_metrics_2024.csv':`Metric,Value
 Headcount,380
 New joiners,49
@@ -931,19 +1021,22 @@ const periodTxt=()=>{const f=$('nFrom').value,t=$('nTo').value;return f&&t?`${pF
 /* build doc */
 function nGenerate(label){
   const c=compare();
-  nDoc={title:$('nTitle').value,edition:$('nEd').value,intro:$('nIntro').value,closing:$('nClose').value,stories:srcs.map(s=>({key:s.name,title:s.title,body:sum(s.text,3)})),analysis:ruleAnalysis(c)};
+  nDoc={title:$('nTitle').value,edition:$('nEd').value,intro:$('nIntro').value,closing:$('nClose').value,stories:srcs.map(s=>({key:s.name,sec:s.sec||'',title:s.title,body:sum(s.text,3)})),analysis:ruleAnalysis(c)};
   nVers.push({label:label||'Generated from sources',doc:JSON.parse(JSON.stringify(nDoc))});nVi=nVers.length-1;nVerR();
 }
 function nVerR(){$('nVer').innerHTML=nVers.map((v,i)=>`<option value="${i}" ${i==nVi?'selected':''}>v${i+1} · ${esc(v.label.length>34?v.label.slice(0,34)+'…':v.label)}</option>`).join('')}
+function grp(S){const o=[];S.forEach(s=>{const g=s.sec||'';let e=o.find(x=>x[0]==g);if(!e){e=[g,[]];o.push(e)}e[1].push(s)});return o}
 function storiesOn(d){return(d.stories||[]).filter(s=>!s.key||!srcs.some(x=>x.name==s.key&&x.off))}
 /* render (inline styles so the HTML pastes cleanly into Outlook) */
 function partsHTML(d,layout){
   const C=nHex(),L=mixc(C,'#ffffff',.9),D=mixc(C,'#000000',.25),c=compare(),S=storiesOn(d),p={};
   p.intro=nSec.intro&&d.intro?`<p style="margin:0 0 14px">${esc(d.intro)}</p>`:'';
   if(nSec.stories&&S.length){
-    if(layout=='brief')p.stories=`<ul style="margin:0 0 8px;padding-left:18px">${S.map(s=>`<li style="margin-bottom:8px"><b>${esc(s.title)}</b> - ${esc(sum(s.body,1))}</li>`).join('')}</ul>`;
+    const G=grp(S),hd=g=>g?`<div style="font-size:13px;font-weight:700;color:${C};margin:16px 0 2px;border-bottom:2px solid ${L};padding-bottom:4px">${esc(g)}</div>`:'';
+    if(layout=='brief')p.stories=G.map(([g,xs])=>hd(g)+`<ul style="margin:0 0 8px;padding-left:18px">${xs.map(s=>`<li style="margin-bottom:8px"><b>${esc(s.title)}</b> - ${esc(sum(s.body,1))}</li>`).join('')}</ul>`).join('');
+    else if(false)p.stories=`<ul style="margin:0 0 8px;padding-left:18px">${S.map(s=>`<li style="margin-bottom:8px"><b>${esc(s.title)}</b> - ${esc(sum(s.body,1))}</li>`).join('')}</ul>`;
     else if(layout=='spot'){let r='';for(let i=0;i<S.length;i+=2)r+=`<tr>${[S[i],S[i+1]].map(s=>s?`<td valign="top" width="50%" style="padding:12px;background:${L};border-radius:10px;border:6px solid #fff"><div style="font-weight:700;color:${D};font-size:16px;margin-bottom:4px">${esc(s.title)}</div><div>${esc(sum(s.body,2))}</div></td>`:'<td></td>').join('')}</tr>`;p.stories=`<table width="100%" style="border-collapse:collapse;margin:0 -6px">${r}</table>`}
-    else p.stories=S.map(s=>`<div style="padding:12px 0;border-bottom:1px solid #e5e7eb"><div style="font-size:18px;font-weight:700;color:${D};margin-bottom:4px">${esc(s.title)}</div><div>${esc(s.body)}</div></div>`).join('');
+    else p.stories=G.map(([g,xs])=>hd(g)+xs.map(s=>`<div style="padding:12px 0;border-bottom:1px solid #e5e7eb"><div style="font-size:18px;font-weight:700;color:${D};margin-bottom:4px">${esc(s.title)}</div><div>${esc(s.body)}</div></div>`).join('')).join('');
   }else p.stories='';
   const ys=years(),ky=c?c.cur:(ys.includes(nCurY)?nCurY:ys[ys.length-1]),km=ky?yearMetrics(ky).filter(m=>!nOff.has(norm(m.k))).slice(0,4):[];
   p.kpis=nSec.kpis&&km.length?`<div style="margin:16px 0 6px;font-size:13px;color:#475569">Key figures · ${esc(ky)}</div><table width="100%" style="border-collapse:separate;border-spacing:6px;margin:0 -6px"><tr>${km.map(m=>{const r=c&&c.rows.find(x=>norm(x.m)==norm(m.k));return`<td valign="top" style="background:${L};border-radius:10px;padding:12px"><div style="font-size:24px;font-weight:700;color:${D}">${esc(fv({m:m.k},m.v))}</div><div style="font-size:12.5px;color:#334155">${esc(m.k)}</div>${r?`<div style="font-size:12px;font-weight:700;color:${r.good===false?'#b91c1c':r.good?'#15803d':'#64748b'}">${esc(chg(r))} vs ${esc(c.last)}</div>`:''}</td>`}).join('')}</tr></table>`:'';
@@ -966,7 +1059,7 @@ function newsHTML(t,d){d=d||nDoc;if(!d)return'';
 }
 function nShow(){$('nOut').innerHTML=nOn&&nDoc?nBuild():`<div style="color:#56676a;padding:40px 22px;text-align:center"><p style="margin:0">Pick a template and press <b>Generate newsletter</b>.</p></div>`;$('nMeta').textContent=nOn?nName():''}
 function nRenderSrcs(){
-  $('nSrcs').innerHTML=(srcs.length||dfs.length)?srcs.map((s,i)=>`<div class="src ${s.off?'off':''}"><label class="inc" title="Include in newsletter"><input type="checkbox" data-on="${i}" ${s.off?'':'checked'} aria-label="Include ${esc(s.title)}"></label><span class="ic">${esc(s.type)}</span><div><b>${esc(s.title)}</b><small>${esc(s.name)} · ${String(s.text).split(/\s+/).length} words</small></div><button class="sm" data-x="${i}" aria-label="Remove ${esc(s.name)}">Remove</button></div>`).join('')+dfs.map((d,i)=>`<div class="src data"><span class="ic">DATA</span><div><b>${esc(d.year)} figures</b><small>${esc(d.name)} · ${d.m.length} measures</small></div><button class="sm" data-dx="${i}" aria-label="Remove ${esc(d.name)}">Remove</button></div>`).join(''):'<div class="empty">Upload a ZIP of mails, PDFs, notes and data files to start.</div>';
+  $('nSrcs').innerHTML=(srcs.length||dfs.length)?srcs.map((s,i)=>`<div class="src ${s.off?'off':''}"><label class="inc" title="Include in newsletter"><input type="checkbox" data-on="${i}" ${s.off?'':'checked'} aria-label="Include ${esc(s.title)}"></label><span class="ic">${esc(s.type)}</span><div><b>${esc(s.title)}</b><small>${s.sec?esc(s.sec)+' · ':''}${esc(s.name)} · ${String(s.text).split(/\s+/).length} words</small></div><button class="sm" data-ed="${i}" aria-label="Edit ${esc(s.title)}">Edit</button><button class="sm" data-x="${i}" aria-label="Remove ${esc(s.name)}">Remove</button></div>`).join('')+dfs.map((d,i)=>`<div class="src data"><span class="ic">DATA</span><div><b>${esc(d.year)} figures</b><small>${esc(d.name)} · ${d.m.length} measures</small></div><button class="sm" data-dx="${i}" aria-label="Remove ${esc(d.name)}">Remove</button></div>`).join(''):'<div class="empty">Upload a ZIP of mails, PDFs, notes and data files to start.</div>';
   const on=srcs.filter(s=>!s.off).length;
   $('nCount').textContent=`${on} of ${srcs.length} stories selected · ${dfs.length} data file${dfs.length==1?'':'s'}${zipName?' · from '+zipName:''}`;
   nOptsR();
@@ -1001,15 +1094,22 @@ async function readFile(f){
   if(ext=='html'||ext=='htm'){const d=new DOMParser().parseFromString(raw,'text/html');return{type:'HTML',title:(d.title||f.name).slice(0,80),text:(d.body?d.body.textContent:raw).replace(/\s+/g,' ').trim()}}
   const lines=raw.trim().split(/\r?\n/);return{type:ext.toUpperCase().slice(0,4),title:lines[0].replace(/^#+\s*/,'').slice(0,80)||f.name,text:lines.slice(1).join(' ')||lines[0]};
 }
+function storyRows(name,text,type){const a=parseCSV(text.replace(/^\uFEFF/,''));if(a.length<2)return 0;const h=a[0].map(x=>norm(x)),si=h.indexOf('section'),ti=h.findIndex(x=>x=='title'||x=='headline'),di=h.findIndex(x=>['details','detail','story','body','content','description'].includes(x));if(ti<0||di<0)return 0;let n=0;
+  a.slice(1).forEach((r,i)=>{const t=(r[ti]||'').trim(),d=(r[di]||'').trim();if(!t&&!d)return;srcs.push({name:`${name} · row ${i+2}`,type,sec:si>=0?(r[si]||'').trim():'',title:t||sum(d,1).slice(0,80),text:d||t});n++});return n}
+async function ingestCSV(name,text,type){if(storyRows(name,text,type))return;const p=parseData(name,text);if(!p.length)throw new Error('no stories or figures found');dfs.push(...p)}
 async function ingest(f){const ext=f.name.split('.').pop().toLowerCase();
-  if(ext=='csv'){const p=parseData(f.name,await f.text());if(!p.length)throw new Error('no figures found');dfs.push(...p);return}
+  if(ext=='csv'){await ingestCSV(f.name,await f.text(),'FORM');return}
+  if(ext=='xlsx'||ext=='xls'){if(!window.XLSX)throw new Error('Excel reader not available');const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});let ok=0;for(const sn of wb.SheetNames){const csv=XLSX.utils.sheet_to_csv(wb.Sheets[sn]);try{await ingestCSV(/(19|20)\d\d/.test(sn)?sn+'.csv':f.name,csv,'XLSX');ok++}catch(e){}}if(!ok)throw new Error('no stories or figures found');return}
+  if(ext=='docx'){if(!window.mammoth)throw new Error('Word reader not available');const r=await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()});const L=r.value.split(/\n+/).map(x=>x.trim()).filter(Boolean);if(!L.length)throw new Error('no text found');
+    let cur=null,n=0;const flush=()=>{if(cur&&cur.text.trim()){srcs.push(cur);n++}};L.forEach(l=>{const m=l.match(/^(Section|Title|Headline)\s*:\s*(.+)$/i);if(m&&/section/i.test(m[1])){flush();cur={name:f.name+' · '+(n+1),type:'DOCX',sec:m[2],title:'',text:''}}else if(m){if(cur&&cur.title&&cur.text){const s=cur.sec;flush();cur={name:f.name+' · '+(n+1),type:'DOCX',sec:s,title:'',text:''}}cur=cur||{name:f.name,type:'DOCX',sec:'',title:'',text:''};cur.title=m[2]}else{cur=cur||{name:f.name,type:'DOCX',sec:'',title:l.slice(0,80),text:''};if(!cur.title)cur.title=l.slice(0,80);else cur.text+=(cur.text?' ':'')+l}});flush();
+    if(!n)srcs.push({name:f.name,type:'DOCX',title:L[0].slice(0,80),text:L.slice(1).join(' ')||L[0]});return}
   if(!['txt','md','eml','pdf','html','htm'].includes(ext))return;
   const r=await readFile(f);if(!String(r.text).trim())throw new Error('no text found');srcs.push({name:f.name,...r})}
 async function readZip(f){
   if(!window.JSZip)throw new Error('ZIP reader not available');
   const z=await JSZip.loadAsync(f);let n=0;
   for(const e of Object.values(z.files)){const base=e.name.split('/').pop();if(e.dir||!base||/(^|\/)(__MACOSX|\.)/.test(e.name)||base.startsWith('.'))continue;
-    if(!/\.(txt|md|eml|pdf|csv|html?)$/i.test(base))continue;
+    if(!/\.(txt|md|eml|pdf|csv|html?|docx|xlsx?)$/i.test(base))continue;
     try{await ingest(new File([await e.async('blob')],base));n++}catch(err){toast(`Skipped ${base}: ${err.message}`)}}
   return n}
 function afterAdd(){nBase='';nCurY='';nRenderSrcs();nGenerate('Generated from sources');nOn=true;nShow()}
@@ -1020,7 +1120,15 @@ $('nSampleZip').addEventListener('click',()=>{srcs=JSON.parse(JSON.stringify(S_S
 $('nPaste').addEventListener('click',()=>{$('pasteBox').hidden=false;$('nText').focus()});
 $('nCancel').addEventListener('click',()=>{$('pasteBox').hidden=true;$('nText').value=''});
 $('nAdd').addEventListener('click',()=>{const v=$('nText').value.trim();if(!v)return;const l=v.split(/\r?\n/);srcs.push({name:'Pasted mail '+(srcs.length+1),type:'MAIL',title:l[0].replace(/^Subject:\s*/i,'').slice(0,80),text:l.slice(1).join(' ')||l[0]});$('nText').value='';$('pasteBox').hidden=true;afterAdd()});
-$('nSrcs').addEventListener('click',e=>{const b=e.target.closest('[data-x]'),d=e.target.closest('[data-dx]');if(b)srcs.splice(+b.dataset.x,1);else if(d)dfs.splice(+d.dataset.dx,1);else return;afterAdd()});
+$('nForm').addEventListener('click',()=>{$('fIdx').value='';$('fTitle').value='';$('fBody').value='';$('fSave').textContent='Add to newsletter';$('formBox').hidden=false;$('fTitle').focus()});
+$('fCancel').addEventListener('click',()=>{$('formBox').hidden=true});
+$('nFmtCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('nFmt').textContent);toast('Format copied - paste it into Excel or a .csv file')}catch(e){toast('Copy was blocked by the browser')}});
+$('fSave').addEventListener('click',()=>{const t=$('fTitle').value.trim(),b=$('fBody').value.trim();if(!t||!b){toast('Add a title and details');return}const i=$('fIdx').value;
+  if(i!==''){const s=srcs[+i];s.title=t;s.text=b;s.sec=$('fSec').value;if(nDoc){const x=nDoc.stories.find(y=>y.key==s.name);if(x){x.title=t;x.body=sum(b,3);x.sec=s.sec}else nDoc.stories.push({key:s.name,sec:s.sec,title:t,body:sum(b,3)})}$('formBox').hidden=true;nRenderSrcs();nShow();toast('Story updated');return}
+  srcs.push({name:'Form entry '+(srcs.filter(x=>x.type=='FORM').length+1),type:'FORM',sec:$('fSec').value,title:t,text:b});$('formBox').hidden=true;
+  if(nDoc){const s=srcs[srcs.length-1];nDoc.stories.push({key:s.name,sec:s.sec,title:s.title,body:sum(s.text,3)});nRenderSrcs();nShow()}else afterAdd();toast('Added to the newsletter')});
+$('nSrcs').addEventListener('click',e=>{const ed=e.target.closest('[data-ed]');if(ed){const s=srcs[+ed.dataset.ed];$('fIdx').value=ed.dataset.ed;$('fSec').value=s.sec||'Other';$('fTitle').value=s.title;$('fBody').value=s.text;$('fSave').textContent='Save changes';$('formBox').hidden=false;$('formBox').scrollIntoView({block:'nearest'});$('fTitle').focus();return}
+  const b=e.target.closest('[data-x]'),d=e.target.closest('[data-dx]');if(b)srcs.splice(+b.dataset.x,1);else if(d)dfs.splice(+d.dataset.dx,1);else return;afterAdd()});
 $('nSrcs').addEventListener('change',e=>{const c=e.target.closest('[data-on]');if(!c)return;const s=srcs[+c.dataset.on];s.off=!c.checked;const known=nDoc&&nDoc.stories.some(x=>x.key==s.name);if(!c.checked||known){nRenderSrcs();nShow()}else{nDoc.stories.push({key:s.name,title:s.title,body:sum(s.text,3)});nRenderSrcs();nShow()}});
 $('nTpls').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){nSel=b.dataset.t;nRenderTpls();if(nOn)nShow()}});
 $('nSecs').addEventListener('click',e=>{const b=e.target.closest('[data-sec]');if(b&&!b.disabled){nSec[b.dataset.sec]=!nSec[b.dataset.sec];nRefresh()}});
@@ -1048,10 +1156,10 @@ async function nRefine(){
   const pr=$('nPrompt').value.trim();if(!pr){$('nPrompt').focus();return}if(!aiS||!nDoc||aiBusy)return;
   aiBusy=true;aiState('Claude is updating the newsletter…',true);$('nApply').disabled=true;$('nOut').classList.add('busy');
   const S=storiesOn(nDoc),c=compare();
-  const cur={title:nDoc.title,edition:nDoc.edition,period:periodTxt(),intro:nDoc.intro,stories:S.map(s=>({title:s.title,body:s.body})),analysis:nDoc.analysis,closing:nDoc.closing};
+  const cur={title:nDoc.title,edition:nDoc.edition,period:periodTxt(),intro:nDoc.intro,stories:S.map(s=>({section:s.sec||'',title:s.title,body:s.body})),analysis:nDoc.analysis,closing:nDoc.closing};
   const data=c?{compare:`${c.cur} vs ${c.last}`,rows:c.rows.map(r=>({measure:r.m,[c.last]:r.a,[c.cur]:r.b,change:chg(r),better:r.good}))}:null;
   const input=`You edit an internal HR newsletter. Apply the instruction below and reply with ONLY a JSON object, no other text, in exactly this shape:
-{"title":string,"edition":string,"intro":string,"stories":[{"title":string,"body":string}],"analysis":[string],"closing":string}
+{"title":string,"edition":string,"intro":string,"stories":[{"section":string,"title":string,"body":string}],"analysis":[string],"closing":string}
 Rules: plain text only (no markdown, no HTML). Never invent figures: use only numbers present in the newsletter or the year-on-year data. "analysis" is 2 to 6 short sentences interpreting the year-on-year data for HR leadership, or [] if there is no data. Keep every story unless the instruction asks to drop or merge some. Keep the edition unless asked.
 Instruction: ${pr}
 Current newsletter: ${JSON.stringify(cur)}
@@ -1061,7 +1169,7 @@ Year-on-year data: ${JSON.stringify(data)}`;
     const m=String(res.text).match(/\{[\s\S]*\}/);if(!m)throw{message:'Claude did not return a newsletter. Try rephrasing.'};
     const j=JSON.parse(m[0]),T=x=>typeof x=='string'?x.slice(0,4000):'';
     const nd={...nDoc,title:T(j.title)||nDoc.title,edition:T(j.edition)||nDoc.edition,intro:T(j.intro)||nDoc.intro,closing:typeof j.closing=='string'?T(j.closing):nDoc.closing,
-      stories:Array.isArray(j.stories)?j.stories.slice(0,15).map(s=>({title:T(s&&s.title),body:T(s&&s.body)})).filter(s=>s.title||s.body):nDoc.stories,
+      stories:Array.isArray(j.stories)?j.stories.slice(0,15).map(s=>({sec:T(s&&s.section),title:T(s&&s.title),body:T(s&&s.body)})).filter(s=>s.title||s.body):nDoc.stories,
       analysis:Array.isArray(j.analysis)?j.analysis.slice(0,8).map(T).filter(Boolean):nDoc.analysis};
     nDoc=nd;nVers.push({label:pr,doc:JSON.parse(JSON.stringify(nd))});nVi=nVers.length-1;nVerR();
     $('nTitle').value=nd.title;$('nEd').value=nd.edition;$('nIntro').value=nd.intro;$('nClose').value=nd.closing||'';nShow();$('nPrompt').value='';
@@ -1088,9 +1196,9 @@ const OB_SEED=[
  {id:'o5',type:'mail',tpl:'Pending action follow-up',name:'Anil Kumar',to:'anil.kumar@company.com',cc:'ravi.dm@company.com; meena.spoc@company.com',subject:'Action pending: Submit access review form',html:'Hi Anil Kumar,<br><br>Your case is currently marked Pending. The action pending from you is:<br>Submit access review form (due by 2026-11-30).<br><br>If you need help, please reach out to your SPOC Meena (meena.spoc@company.com). Ravi is copied for visibility.<br><br>Regards,<br>Aashriha<br>HR Operations',when:AT(0,10,5),st:'Sent'}];
 let outbox=store.get('outbox',null)||OB_SEED,obFilt='up',obOpen=null;
 const isUp=o=>(o.st=='Scheduled'||o.st=='Invite')&&o.when>Date.now();
-const obTag=o=>o.st=='Cancelled'?'<span class="tag m">Cancelled</span>':isUp(o)?`<span class="tag">${o.type=='meet'?'Invite':'Scheduled'} · ${esc(fmt(new Date(o.when)))}</span>`:o.st=='Review'?'<span class="tag k">Opened for review</span>':`<span class="tag k">${o.type=='meet'?'Invite sent':'Sent'} · ${esc(fmt(new Date(o.when)))}</span>`;
-const obItem=o=>`<button class="obi" data-ob="${esc(o.id)}"><span class="obic ${o.type=='meet'?'mt':''}"><svg width="18" height="18"><use href="${o.type=='meet'?'#i-cal':'#i-mail'}"/></svg></span><span class="obt"><b>${esc(o.subject)}</b><small>To ${esc(o.to)} · ${esc(o.tpl)}</small></span>${obTag(o)}</button>`;
-function obSave(){store.set('outbox',outbox);obRender()}
+const obTag=o=>(o.fu?`<span class="tag s">Follow-up ${o.fu}</span> `:'')+(o.st=='Cancelled'?'<span class="tag m">Cancelled</span>':isUp(o)?`<span class="tag">${o.type=='meet'?'Invite':'Scheduled'} · ${esc(fmt(new Date(o.when)))}</span>`:o.st=='Review'?'<span class="tag k">Opened for review</span>':`<span class="tag k">${o.type=='meet'?'Invite sent':'Sent'} · ${esc(fmt(new Date(o.when)))}</span>`);
+const obItem=o=>`<button class="obi" data-ob="${esc(o.id)}"><span class="obic ${o.type=='meet'?'mt':''}"><svg width="18" height="18"><use href="${o.type=='meet'?'#i-cal':'#i-mail'}"/></svg></span><span class="obt"><b>${esc(o.subject)}</b><small>To ${esc(o.to)} · ${esc(o.tpl)}${o.auto?' · automated':''}</small></span>${obTag(o)}</button>`;
+function obSave(){outbox=outbox.slice(0,300);store.set('outbox',outbox);obRender();auRender()}
 function obRender(){
   const l=outbox.filter(o=>obFilt=='all'||(obFilt=='up'?isUp(o):!isUp(o))).sort((a,b)=>obFilt=='up'?a.when-b.when:b.when-a.when);
   $('mLog').innerHTML=l.length?l.map(obItem).join(''):`<div class="empty">${obFilt=='up'?'No upcoming mailers. Schedule one to see it here.':'Nothing here yet.'}</div>`;
@@ -1100,7 +1208,7 @@ function obRender(){
 function obShow(id){const o=outbox.find(x=>x.id==id);if(!o)return;obOpen=o;
   $('mdT').textContent=o.type=='meet'?'Meeting invite':'Mail';$('mdSub').textContent=`${o.tpl}${o.name?' · '+o.name:''}`;
   $('mdMail').innerHTML=`<div class="mhd"><div><b>To</b><span>${esc(o.to)}</span></div><div><b>CC</b><span>${esc(o.cc||'—')}</span></div><div><b>When</b><span>${obTag(o)}</span></div><div class="subj">${esc(o.subject)}</div></div>${o.type=='meet'?`<div class="meet"><b>${esc(fmt(new Date(o.when)))} · ${esc(o.dur||'30 min')}</b><span>${esc(o.loc||'Microsoft Teams')}</span></div>`:''}<div class="mb">${clean(o.html)}</div>`;
-  $('mdAct').innerHTML=isUp(o)?'<button id="mdCancel">Cancel</button><button id="mdNow" class="p">Send now</button>':'<button id="mdClose" class="p">Close</button>';
+  $('mdAct').innerHTML=isUp(o)?'<button id="mdEdit">Edit</button><button id="mdCancel">Cancel</button><button id="mdNow" class="p">Send now</button>':o.st=='Cancelled'?'<button id="mdClose" class="p">Close</button>':`${o.type=='mail'?'<button id="mdFu">Send follow-up</button>':''}<button id="mdClose" class="p">Close</button>`;
   $('mdlg').classList.add('open');$('mdX').focus()}
 const mdClose=()=>{$('mdlg').classList.remove('open');obOpen=null};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ob]');if(b)obShow(b.dataset.ob)});
@@ -1109,7 +1217,16 @@ $('mdlg').addEventListener('click',e=>{if(e.target.id=='mdlg')mdClose()});
 $('mdAct').addEventListener('click',e=>{const o=obOpen;if(!o)return;
   if(e.target.id=='mdCancel'){o.st='Cancelled';log(`Cancelled "${o.subject}"`);obSave();mdClose();toast('Scheduled mailer cancelled')}
   if(e.target.id=='mdNow'){o.st=o.type=='meet'?'Invite':'Sent';o.when=Date.now();log(`Sent "${o.subject}" now`);obSave();mdClose();toast(o.type=='meet'?'Invite sent':'Mail sent')}
-  if(e.target.id=='mdClose')mdClose()});
+  if(e.target.id=='mdClose')mdClose();
+  if(e.target.id=='mdEdit'){const txt=String(o.html).replace(/<br\s*\/?>/gi,'\n').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'");
+    $('mdMail').innerHTML=`<div class="edf"><label class="l" for="mdS">Subject</label><input id="mdS"><label class="l" for="mdW">Send at</label><input type="datetime-local" id="mdW"><label class="l" for="mdB">Body</label><textarea id="mdB" style="min-height:200px"></textarea></div>`;
+    $('mdS').value=o.subject;$('mdB').value=txt;$('mdW').value=dtl(o.when);$('mdAct').innerHTML='<button id="mdBack">Cancel</button><button id="mdSave" class="p">Save changes</button>'}
+  if(e.target.id=='mdBack')obShow(o.id);
+  if(e.target.id=='mdSave'){const w=new Date($('mdW').value).getTime();if(!w||w<=Date.now()){toast('Pick a future time');return}o.subject=$('mdS').value.trim()||o.subject;o.html=esc($('mdB').value).replace(/\n/g,'<br>');o.when=w;o.edited=nm(me);log(`${nm(me)} edited "${o.subject}"`);obSave();obShow(o.id);toast('Scheduled mail updated')}
+  if(e.target.id=='mdFu'){const ft=lib.find(t=>t.id=='t7')||lib.find(t=>t.type=='mail');let x=o.row&&ft?makeFollowUp(ft,o.row,Date.now(),(o.fu||0)+1,o.id):null;
+    if(!x)x={id:newId(),type:'mail',tpl:'Follow-up',name:o.name,to:o.to,cc:o.cc,subject:'Reminder: '+o.subject.replace(/^Reminder:\s*/,''),html:`Hi,<br><br>This is a gentle reminder about the mail below. Please let us know once it is done.<br><br>Regards,<br>${esc(nm(me))}<hr>${o.html}`,when:Date.now(),fu:(o.fu||0)+1,parent:o.id,row:o.row};
+    x.st='Sent';x.when=Date.now();outbox.unshift(x);stats.mail++;store.set('stats2',stats);log(`${nm(me)} sent a follow-up to ${x.to}`);obSave();mdClose();toast('Follow-up sent')}
+  });
 document.addEventListener('keydown',e=>{if(e.key=='Escape')mdClose()});
 seg('obF',k=>{obFilt=k;obRender()});
 
@@ -1317,6 +1434,164 @@ $('tBoard').addEventListener('dragover',e=>{const c=e.target.closest('[data-col]
 $('tBoard').addEventListener('dragleave',e=>{const c=e.target.closest('[data-col]');if(c&&!c.contains(e.relatedTarget))c.classList.remove('over')});
 $('tBoard').addEventListener('drop',e=>{const c=e.target.closest('[data-col]');if(!c)return;e.preventDefault();const t=tasks.find(x=>x.id==e.dataTransfer.getData('text/plain'));if(t&&t.st!=c.dataset.col){if(c.dataset.col=='done'&&t.runAt){t.spent=spentNow(t);t.runAt=null}t.st=c.dataset.col;addNote(t,`Status changed to ${COLS.find(x=>x.k==t.st).n}`,me,true);if(t.st=='done')log(`${nm(me)} completed "${t.title}"`)}tRender()});
 
+/* ---------- SAVED LISTS + FOLLOW-UPS ---------- */
+if(!lib.some(t=>t.id=='t7'))lib.splice(4,0,{id:'t7',type:'mail',name:'Follow-up reminder',to:'{EmpEmail}',cc:'{DMEmail};{SPOCEmail}',when:'Pending, On hold',subject:'Reminder: {ActionPending} is still pending',body:'Hi {EmpName},\n\nThis is a gentle reminder that the following action is still pending from your side:\n{ActionPending} (due by {DueDate}).\n\nPlease complete it at the earliest, or reply to this mail if you need help. Your SPOC {SPOCName} ({SPOCEmail}) and {DMName} are copied.\n\nRegards,\nAashriha\nHR Operations'});
+let lists=store.get('lists',null);
+if(!lists){const m=mapRows(parseCSV(SAMPLE));lists=[{id:'l1',name:'HR cases · November',cols:m.cols,rows:m.rows,ts:Date.now(),by:'a'}];}
+const saveLists=()=>{store.set('lists',lists);listsR()};
+function listsR(){
+  $('mList').innerHTML='<option value="">Saved lists…</option>'+lists.map(l=>`<option value="${esc(l.id)}">${esc(l.name)} · ${l.rows.length} rows</option>`).join('');
+  const fu=lib.filter(t=>t.type=='mail');$('mFuTpl').innerHTML=fu.map(t=>`<option value="${esc(t.id)}" ${t.id=='t7'?'selected':''}>${esc(t.name)}</option>`).join('');
+  if(typeof auEdR=='function')auEdR();
+}
+$('mList').addEventListener('change',()=>{const l=lists.find(x=>x.id==$('mList').value);if(!l)return;mSet({cols:l.cols.slice(),rows:JSON.parse(JSON.stringify(l.rows))},l.name);$('mList').value='';toast(`Loaded "${l.name}"`)});
+$('mSave').addEventListener('click',()=>{if(!rows.length){toast('Load a file first');return}
+  const base=($('mName').textContent.split(' ·')[0]||'List').replace(/\.(csv|xlsx?)$/i,'').replace(/[_-]+/g,' ');
+  const name=`${base} · ${new Date().toLocaleDateString('en-IN',{month:'short',year:'numeric'})}`,ex=lists.find(l=>l.name==name);
+  if(ex){ex.cols=cols.slice();ex.rows=JSON.parse(JSON.stringify(rows));ex.ts=Date.now();ex.by=me}else lists.unshift({id:newId(),name,cols:cols.slice(),rows:JSON.parse(JSON.stringify(rows)),ts:Date.now(),by:me});
+  saveLists();log(`${nm(me)} saved recipient list "${name}" (${rows.length} rows)`);toast(ex?`Updated "${name}"`:`Saved as "${name}" - use it in Automations`)});
+$('mFu').addEventListener('change',()=>{$('mFuBox').hidden=!$('mFu').checked});
+function makeFollowUp(ft,r,base,n,parent){
+  const keep=mT;mT=ft;const c=rowCheck(r);mT=keep;if(!c.ok)return null;
+  return{id:newId(),type:'mail',tpl:ft.name,name:r.empname||'',to:c.to,cc:c.cc,subject:fill(ft.subject,r),html:bodyHTML(ft.body,r),when:base,st:'Scheduled',fu:n,parent,row:r};
+}
+/* ---------- AUTOMATIONS (monthly triggers + send slots) ---------- */
+const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],NTH=['First','Second','Third','Fourth'];
+let autos=store.get('autos',null)||[
+ {id:'a1',name:'Monthly pending-action reminders',tpl:'t1',list:'l1',rule:'first-work',day:1,n:1,wd:2,time:'10:00',fu:{on:true,days:3,tpl:'t7',max:2},owner:'a',active:true,lastRun:Date.now()},
+ {id:'a2',name:'DM status digest',tpl:'t2',list:'l1',rule:'day',day:15,n:1,wd:2,time:'11:00',fu:{on:false,days:3,tpl:'t7',max:1},owner:'b',active:true,lastRun:Date.now()},
+ {id:'a3',name:'SPOC follow-up calls',tpl:'t6',list:'l1',rule:'nth',day:1,n:2,wd:3,time:'15:00',fu:{on:false,days:3,tpl:'t7',max:1},owner:'b',active:false,lastRun:Date.now()}];
+let calY=new Date().getFullYear(),calM=new Date().getMonth(),calSel=null,auE=null;
+const saveAutos=()=>{store.set('autos',autos);auRender()};
+const isWk=d=>d.getDay()==0||d.getDay()==6;
+function runDate(a,y,m){
+  const dim=new Date(y,m+1,0).getDate();let d;
+  if(a.rule=='first-work'){d=new Date(y,m,1);while(isWk(d))d.setDate(d.getDate()+1)}
+  else if(a.rule=='last-work'){d=new Date(y,m,dim);while(isWk(d))d.setDate(d.getDate()-1)}
+  else if(a.rule=='nth'){d=new Date(y,m,1);while(d.getDay()!=a.wd)d.setDate(d.getDate()+1);d.setDate(d.getDate()+7*((a.n||1)-1))}
+  else{d=new Date(y,m,Math.min(a.day||1,dim));if(isWk(d)){const b=new Date(d);while(isWk(d))d.setDate(d.getDate()+1);if(d.getMonth()!=m){d=b;while(isWk(d))d.setDate(d.getDate()-1)}}}
+  const [h,mi]=(a.time||'10:00').split(':').map(Number);d.setHours(h||0,mi||0,0,0);return d;
+}
+function nextRuns(a,from=Date.now(),count=3){const out=[],s=new Date(from);for(let i=-1;i<24&&out.length<count;i++){const d=runDate(a,s.getFullYear(),s.getMonth()+i);if(d.getTime()>from)out.push(d)}return out}
+function prevRun(a){const s=new Date();let best=null;for(let i=-2;i<=0;i++){const d=runDate(a,s.getFullYear(),s.getMonth()+i);if(d.getTime()<=Date.now())best=d}return best}
+const isDue=a=>{if(!a.active)return false;const p=prevRun(a);return p&&(!a.lastRun||a.lastRun<p.getTime())};
+const ruleTxt=a=>(a.rule=='first-work'?'First working day':a.rule=='last-work'?'Last working day':a.rule=='nth'?`${NTH[(a.n||1)-1]} ${WD[a.wd]}`:`Day ${a.day}`)+` of every month · ${a.time}`;
+const tplN=id=>(lib.find(t=>t.id==id)||{name:'(template removed)'}).name;
+const listO=id=>lists.find(l=>l.id==id);
+function auRunsInMonth(y,m){const ev=[];
+  autos.filter(a=>a.active).forEach(a=>{const d=runDate(a,y,m);ev.push({d,k:'run',t:a.name,a});if(a.fu&&a.fu.on)for(let i=1;i<=(a.fu.max||1);i++){const f=new Date(d.getTime()+i*a.fu.days*864e5);if(f.getMonth()==m)ev.push({d:f,k:'fu',t:`Follow-up ${i} · ${a.name}`,a})}});
+  outbox.filter(o=>isUp(o)).forEach(o=>{const d=new Date(o.when);if(d.getFullYear()==y&&d.getMonth()==m)ev.push({d,k:'one',t:o.subject,o})});
+  return ev}
+function auRender(){
+  if(!$('auList'))return;
+  $('auList').innerHTML=autos.length?autos.map(a=>{const l=listO(a.list),nx=nextRuns(a),due=isDue(a);return`<div class="auc neu ${a.active?'':'paused'}">
+    <div class="auh"><div><b>${esc(a.name)}</b><small>${esc(ruleTxt(a))}</small></div><label class="sw2" title="${a.active?'Pause':'Resume'}"><input type="checkbox" data-aact="${esc(a.id)}" ${a.active?'checked':''} aria-label="Active"><span></span></label></div>
+    <div class="aum"><span>${av(a.owner)} ${esc(nm(a.owner))}</span><span>${esc(tplN(a.tpl))}</span><span>${l?`${esc(l.name)} · ${l.rows.length} rows`:'<span class="warn">List missing</span>'}</span></div>
+    <div class="aum">${due?'<span class="tag w">Due now</span>':''}${a.active?nx.map(d=>`<span class="tag m">${esc(fmt(d))}</span>`).join(''):'<span class="tag m">Paused</span>'}${a.fu&&a.fu.on?`<span class="tag s">Follow-up after ${a.fu.days}d ×${a.fu.max}</span>`:''}</div>
+    <div class="row"><button class="sm ${due?'p':''}" data-arun="${esc(a.id)}">Run now</button><button class="sm" data-aed="${esc(a.id)}">Edit</button><button class="sm danger" data-adel="${esc(a.id)}">Delete</button>${a.lastRun?`<small class="note">Last run ${esc(ago(a.lastRun))}</small>`:''}</div></div>`}).join(''):'<div class="empty">No automations yet. Create one to send a list every month.</div>';
+  calR();homeAuR();
+}
+function calR(){
+  if(!$('cal'))return;
+  const first=new Date(calY,calM,1),dim=new Date(calY,calM+1,0).getDate(),off=(first.getDay()+6)%7,ev=auRunsInMonth(calY,calM),today=new Date();
+  $('calMn').textContent=first.toLocaleDateString('en-IN',{month:'long',year:'numeric'});
+  let h=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<div class="cwh">${x}</div>`).join('');
+  for(let i=0;i<off;i++)h+='<div class="cd e"></div>';
+  for(let d=1;d<=dim;d++){const dt=new Date(calY,calM,d),es=ev.filter(x=>x.d.getDate()==d),wk=isWk(dt),td=dt.toDateString()==today.toDateString();
+    h+=`<button class="cd ${wk?'wk':''} ${td?'td':''} ${calSel==d?'sel':''} ${es.length>2?'busy':''}" data-cd2="${d}" aria-label="${d} ${esc(first.toLocaleDateString('en-IN',{month:'long'}))}: ${es.length} sends"><span>${d}</span><span class="dots">${es.slice(0,4).map(x=>`<i class="${x.k}"></i>`).join('')}${es.length>4?'<b>+</b>':''}</span></button>`}
+  $('cal').innerHTML=h;
+  const sel=calSel?ev.filter(x=>x.d.getDate()==calSel).sort((a,b)=>a.d-b.d):[];
+  $('calDay').innerHTML=calSel?(sel.length?sel.map(x=>`<div class="ri neu"><span class="kdot ${x.k}"></span><div><b>${esc(x.t)}</b><small>${esc(x.d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}))} · ${x.k=='run'?'Automation':x.k=='fu'?'Follow-up':'Scheduled mail'}</small></div></div>`).join(''):'<div class="empty">Nothing scheduled on this day. It is a free slot.</div>'):'<p class="note" style="margin:0">Pick a day to see what goes out.</p>';
+  // slot advice
+  const tips=[],byDay={};ev.forEach(x=>{const k=x.d.getDate();byDay[k]=byDay[k]||[];byDay[k].push(x)});
+  Object.entries(byDay).forEach(([d,xs])=>{const r=xs.filter(x=>x.k=='run');if(r.length>1)tips.push(`<li class="bad">${r.length} automations run on ${d} ${esc(first.toLocaleDateString('en-IN',{month:'short'}))} (${esc(r.map(x=>x.t).join(', '))}). Spread them out so replies stay manageable.</li>`);if(xs.length>3)tips.push(`<li class="bad">${xs.length} sends on ${d} ${esc(first.toLocaleDateString('en-IN',{month:'short'}))}. That is a heavy day.</li>`)});
+  ev.filter(x=>isWk(x.d)).forEach(x=>tips.push(`<li class="bad">"${esc(x.t)}" falls on a weekend (${esc(fmt(x.d))}).</li>`));
+  const free=[];for(let d=1;d<=dim&&free.length<3;d++){const dt=new Date(calY,calM,d);if(dt<new Date(today.getFullYear(),today.getMonth(),today.getDate()))continue;if([2,3,4].includes(dt.getDay())&&!byDay[d])free.push(dt)}
+  if(free.length)tips.push(`<li class="good">Best open slots: ${free.map(d=>esc(d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'}))).join(', ')} at 10:00–11:30. Mid-week mornings get the fastest replies.</li>`);
+  $('slotTips').innerHTML=tips.length?`<ul>${tips.slice(0,5).join('')}</ul>`:'<ul><li class="good">No clashes this month.</li></ul>';
+}
+function homeAuR(){if(!$('homeAu'))return;
+  const runs=autos.filter(a=>a.active).flatMap(a=>nextRuns(a,Date.now(),2).map(d=>({a,d}))).sort((x,y)=>x.d-y.d).slice(0,4),due=autos.filter(isDue);
+  $('homeAu').innerHTML=(due.map(a=>`<div class="ri neu"><span class="kdot run"></span><div><b>${esc(a.name)}</b><small>Due now · ${esc(listO(a.list)?.name||'')}</small></div><button class="sm p" data-arun="${esc(a.id)}">Run now</button></div>`).join(''))+(runs.length?runs.map(x=>`<a class="ri neu rib" href="#auto"><span class="kdot run"></span><div><b>${esc(x.a.name)}</b><small>${esc(tplN(x.a.tpl))} · ${esc(listO(x.a.list)?.name||'no list')}</small></div><span class="tag m">${esc(fmt(x.d))}</span></a>`).join(''):'<div class="empty">No active automations.</div>');
+}
+function auRun(a){
+  const l=listO(a.list),t=lib.find(x=>x.id==a.tpl);if(!l||!t){toast('Pick a list and template first');return}
+  const keep=mT;mT=t;let n=0,f=0,sk=0;const now=Date.now(),ft=lib.find(x=>x.id==(a.fu&&a.fu.tpl))||lib.find(x=>x.id=='t7');
+  l.rows.forEach(r=>{const c=rowCheck(r);if(!c.ok){sk++;return}const id=newId();
+    outbox.unshift({id,type:t.type=='meet'?'meet':'mail',tpl:t.name,name:r.empname||'',to:c.to,cc:c.cc,subject:fill(t.subject,r),html:bodyHTML(t.body,r),when:t.type=='meet'?now+864e5:now,st:t.type=='meet'?'Invite':'Sent',auto:a.name,row:r,dur:t.type=='meet'?'30 min':'',loc:t.type=='meet'?'Microsoft Teams':''});n++;
+    if(a.fu&&a.fu.on&&ft&&t.type!='meet')for(let i=1;i<=(a.fu.max||1);i++){const x=makeFollowUp(ft,r,now+i*a.fu.days*864e5,i,id);if(x){x.auto=a.name;outbox.unshift(x);f++}}});
+  mT=keep;a.lastRun=now;outbox=outbox.slice(0,300);store.set('outbox',outbox);obRender();
+  if(t.type=='meet')stats.inv=(stats.inv||0)+n;else stats.mail+=n;store.set('stats2',stats);
+  saveAutos();log(`${nm(me)} ran "${a.name}": ${n} ${t.type=='meet'?'invites':'mails'}${f?`, ${f} follow-ups scheduled`:''}`);toast(`${n} ${t.type=='meet'?'invites':'mails'} sent${f?`, ${f} follow-ups scheduled`:''}${sk?`, ${sk} rows skipped`:''}`);
+}
+/* editor */
+function auOpen(a){auE=a?JSON.parse(JSON.stringify(a)):{id:newId(),name:'',tpl:'t1',list:lists[0]?.id||'',rule:'first-work',day:1,n:1,wd:2,time:'10:00',fu:{on:true,days:3,tpl:'t7',max:1},owner:me,active:true,lastRun:Date.now(),_new:1};
+  $('auH').textContent=a?'Edit automation':'New automation';auEdR();$('audlg').classList.add('open');setTimeout(()=>$('eAN').focus(),30)}
+function auEdR(){if(!auE||!$('eAN'))return;const a=auE;
+  $('eAN').value=a.name;$('eAT').innerHTML=lib.filter(t=>t.type!='news').map(t=>`<option value="${esc(t.id)}" ${t.id==a.tpl?'selected':''}>${esc(t.name)} (${TN[t.type]})</option>`).join('');
+  $('eAL').innerHTML=lists.map(l=>`<option value="${esc(l.id)}" ${l.id==a.list?'selected':''}>${esc(l.name)} · ${l.rows.length} rows</option>`).join('')||'<option value="">Save a list in Mailer first</option>';
+  $('eAR').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k==a.rule));
+  $('eADay').value=a.day;$('eAN2').value=a.n;$('eAWd').value=a.wd;$('eATime').value=a.time;
+  $('eADayW').hidden=a.rule!='day';$('eANthW').hidden=a.rule!='nth';
+  $('eAFu').checked=!!(a.fu&&a.fu.on);$('eAFuBox').hidden=!$('eAFu').checked;$('eAFuD').value=a.fu.days;$('eAFuM').value=a.fu.max;
+  $('eAFuT').innerHTML=lib.filter(t=>t.type=='mail').map(t=>`<option value="${esc(t.id)}" ${t.id==a.fu.tpl?'selected':''}>${esc(t.name)}</option>`).join('');
+  $('eAO').innerHTML=P.map(p=>`<option value="${p.id}" ${p.id==a.owner?'selected':''}>${esc(p.name)}</option>`).join('');$('eAAct').checked=a.active;
+  const nx=nextRuns(a,Date.now(),3);$('eAPrev').innerHTML=`Next runs: ${nx.map(d=>`<b>${esc(fmt(d))}</b>`).join(', ')}${a.fu.on?` · follow-ups ${a.fu.days} day${a.fu.days>1?'s':''} after each run`:''}`;
+}
+function auRead(){const a=auE;a.name=$('eAN').value.trim();a.tpl=$('eAT').value;a.list=$('eAL').value;a.day=Math.min(31,Math.max(1,+$('eADay').value||1));a.n=+$('eAN2').value;a.wd=+$('eAWd').value;a.time=$('eATime').value||'10:00';a.fu={on:$('eAFu').checked,days:+$('eAFuD').value,tpl:$('eAFuT').value,max:+$('eAFuM').value};a.owner=$('eAO').value;a.active=$('eAAct').checked}
+['eAN','eAT','eAL','eADay','eAN2','eAWd','eATime','eAFu','eAFuD','eAFuT','eAFuM','eAO','eAAct'].forEach(id=>$(id).addEventListener('change',()=>{auRead();auEdR()}));
+$('eAR').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){auRead();auE.rule=b.dataset.k;auEdR()}});
+const auClose=()=>{$('audlg').classList.remove('open');auE=null};
+$('auX').addEventListener('click',auClose);$('auCancel').addEventListener('click',auClose);
+$('audlg').addEventListener('click',e=>{if(e.target.id=='audlg')auClose()});
+$('auSave').addEventListener('click',()=>{auRead();const a=auE;if(!a.name){toast('Give the automation a name');$('eAN').focus();return}if(!a.list){toast('Pick a recipient list');return}
+  const isNew=a._new;delete a._new;const i=autos.findIndex(x=>x.id==a.id);if(i>=0)autos[i]=a;else autos.push(a);saveAutos();log(`${nm(me)} ${isNew?'created':'updated'} automation "${a.name}"`);toast(isNew?'Automation created':'Automation updated');auClose()});
+$('auNew').addEventListener('click',()=>auOpen(null));
+document.addEventListener('click',e=>{
+  const r=e.target.closest('[data-arun]'),ed=e.target.closest('[data-aed]'),dl=e.target.closest('[data-adel]'),cd=e.target.closest('[data-cd2]');
+  if(r){e.preventDefault();const a=autos.find(x=>x.id==r.dataset.arun);if(a)auRun(a)}
+  if(ed){const a=autos.find(x=>x.id==ed.dataset.aed);if(a)auOpen(a)}
+  if(dl){const a=autos.find(x=>x.id==dl.dataset.adel);if(!a)return;$('dlgT').textContent='Delete automation';$('dlgMsg').textContent=`Delete "${a.name}"? Mails already sent stay in the Outbox.`;pending=()=>{autos=autos.filter(x=>x!=a);saveAutos();toast('Automation deleted')};$('dlg').classList.add('open')}
+  if(cd){calSel=+cd.dataset.cd2;calR()}
+});
+document.addEventListener('change',e=>{const c=e.target.closest('[data-aact]');if(c){const a=autos.find(x=>x.id==c.dataset.aact);if(a){a.active=c.checked;saveAutos();toast(a.active?'Automation resumed':'Automation paused')}}});
+$('calPrev').addEventListener('click',()=>{calM--;if(calM<0){calM=11;calY--}calSel=null;calR()});
+$('calNext').addEventListener('click',()=>{calM++;if(calM>11){calM=0;calY++}calSel=null;calR()});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&$('audlg').classList.contains('open'))auClose()});
+/* ---------- SHARED WORKSPACE (db capability: both employees see the same data, live) ---------- */
+const SYNC={tasks2:()=>tasks,outbox:()=>outbox,autos:()=>autos,lists:()=>lists,lib:()=>lib,feed2:()=>feed,stats2:()=>stats,vars:()=>vars};
+const APPLY={
+  tasks2:v=>{tasks=v;if(tOpen){const t=tasks.find(x=>x.id==tOpen.id);if(t&&!tNew){tOpen=t;tCheckR();tNotesR()}}tRender()},
+  outbox:v=>{outbox=v;obRender();auRender()},
+  autos:v=>{autos=v;auRender()},
+  lists:v=>{lists=v;listsR();auRender()},
+  lib:v=>{lib=v;mTplList();nRenderTpls();aRender();auRender()},
+  feed2:v=>{feed=v;renderHome()},
+  stats2:v=>{stats=v;renderHome()},
+  vars:v=>{vars=v;vRender()}};
+let sdb=null;const sLast={},sTimer={},sBusy={},cid='c'+Math.random().toString(36).slice(2,10);
+const _sset=store.set;
+store.set=(k,v)=>{_sset(k,v);if(sdb&&k in SYNC)sQueue(k)};
+function sQueue(k){clearTimeout(sTimer[k]);sTimer[k]=setTimeout(()=>sPush(k),700)}
+async function sPush(k){if(!sdb)return;if(sBusy[k]){sQueue(k);return}
+  let j;try{j=JSON.stringify(SYNC[k]())}catch(e){return}if(j===sLast[k])return;
+  if(j.length>240000){toast('Shared data is getting large: clear old Outbox items');return}
+  sBusy[k]=1;sLast[k]=j;
+  try{await sdb.doc('ws/'+k).set({v:j,by:cid,who:nm(me),ts:Date.now()})}
+  catch(e){if(e&&e.code=='invalid_argument'){syncState('ro')}else if(e&&e.code=='quota_exceeded')toast('Shared storage is full');else if(e&&e.code=='unavailable'){sLast[k]=null;setTimeout(()=>sQueue(k),1500)}}
+  finally{sBusy[k]=0}}
+function syncState(s){const el=$('sync');if(!el)return;const L={live:['Shared · live','ok'],wait:['Connecting…',''],slow:['Shared · reconnecting',''],local:['This browser only','m'],ro:['Shared · view only','m']};const x=L[s]||L.local;el.textContent=x[0];el.className='sync '+x[1];el.title=s=='live'?'Aashriha and Revati see the same tasks, mailers, lists, automations and templates':s=='local'?'Open this page in Claude (shared with your colleague as Contributor) to share data live':''}
+syncState('local');
+if(window.claude&&window.claude.use){syncState('wait');window.claude.use('db').then(d=>{
+  if(!d){syncState('local');return}sdb=d;const t=setTimeout(()=>syncState('slow'),10000);
+  Object.keys(SYNC).forEach(k=>{d.doc('ws/'+k).onSnapshot(s=>{
+      if(!s.metadata.fromCache){clearTimeout(t);syncState('live')}
+      if(!s.exists){if(!s.metadata.fromCache&&sLast[k]===undefined)sQueue(k);return}
+      const b=s.data()||{};if(typeof b.v!='string'||b.v===sLast[k])return;
+      let v;try{v=JSON.parse(b.v)}catch(e){return}sLast[k]=b.v;_sset(k,v);APPLY[k](v);
+      if(b.by!==cid&&k=='tasks2'&&b.who)toast(`${b.who} updated the tracker`);
+    },e=>{clearTimeout(t);syncState(e&&e.code=='revoked'?'local':'slow')})});
+}).catch(()=>syncState('local'))}
 /* ---------- HOME ---------- */
 function renderHome(){
   const now=Date.now(),h=new Date().getHours();$('greet').textContent=`Good ${h<12?'morning':h<17?'afternoon':'evening'}, Aashriha & Revati`;
@@ -1365,7 +1640,7 @@ applyPrefs();
 /* ---------- init ---------- */
 const tm=new Date(Date.now()+864e5);
 $('mD').value=`${tm.getFullYear()}-${String(tm.getMonth()+1).padStart(2,'0')}-${String(tm.getDate()).padStart(2,'0')}`;$('mT').value='09:30';
-mTplList();mLoad(SAMPLE,'hr_cases_sample.csv');nRenderSrcs();nRenderTpls();nGenerate();nShow();aRender();vRender();cLoad(SAMPLE,'hr_cases_sample.csv');obRender();tRender();route();
+mTplList();mLoad(SAMPLE,'hr_cases_sample.csv');nRenderSrcs();nRenderTpls();nGenerate();nShow();aRender();vRender();cLoad(SAMPLE,'hr_cases_sample.csv');listsR();obRender();tRender();auRender();route();
 }
 </script>
 </body>
