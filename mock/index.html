@@ -472,6 +472,68 @@ a.rib{text-decoration:none;color:var(--ink)}
 
 .aum>span{display:inline-flex;align-items:center;gap:6px}
 @media(max-width:900px){.shell{align-content:start}.side{align-self:start}}
+
+/* ---- alignment pass ---- */
+.qa{display:grid;grid-template-columns:repeat(2,minmax(0,max-content));gap:10px}
+.qa a{justify-content:flex-start}
+@media(min-width:1500px){.qa{grid-template-columns:repeat(4,max-content)}}
+.mod .bars,.mod .paper,.mod .trk{height:136px;box-sizing:border-box}
+.mod .paper{padding:14px 16px}
+.mod .trk{grid-template-columns:104px minmax(0,1fr);gap:14px}
+.mod .ring{width:104px;height:104px}.mod .ring svg{inset:7px;width:90px;height:90px}
+@container (max-width:330px){.mod .trk{grid-template-columns:88px minmax(0,1fr);height:136px;justify-items:stretch}.mod .ring{width:88px;height:88px}.mod .ring svg{inset:6px;width:76px;height:76px}.mod .ring b{font-size:19px}.pb{width:auto}}
+.mfoot{min-height:42px;align-items:flex-end}
+.frow{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:10px;align-items:center}
+.frow select{min-height:44px;max-width:none}
+.fname{margin:8px 0 0;min-height:18px}
+@media(max-width:600px){.frow{grid-template-columns:1fr 1fr}.frow select{grid-column:1/-1;grid-row:2}}
+#mBody{min-height:176px}
+.tr .obi{flex-wrap:wrap;align-items:flex-start;row-gap:6px}
+.tr .obi .obt{flex:1 1 calc(100% - 52px)}
+.tr .obi>.tag,.tr .obi>.tag+.tag{margin-left:50px}
+.src{gap:10px}
+.src .sacts{display:flex;gap:6px;flex:none}
+.icb{width:34px;height:34px;min-height:34px;padding:0;justify-content:center;border-radius:10px;color:var(--mute)}
+.icb:hover{color:var(--td)}
+.icb[data-x]:hover,.icb[data-dx]:hover{color:light-dark(#b91c1c,#fca5a5)}
+.src small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#v-newsletter .tpls{grid-template-columns:repeat(2,minmax(0,1fr))}
+#v-newsletter .tp{min-height:132px}
+.board4{align-items:stretch}
+.board4 .col{align-content:start}
+.tag.pri-High{background:light-dark(#fee2e2,#3b1414);color:light-dark(#b91c1c,#fca5a5)}
+.tag.pri-Low{background:light-dark(#f1f5f9,#1b2a31);color:var(--mute)}
+.task .meta{row-gap:6px}
+.tlist{max-height:540px}
+.auc .row{align-items:center}
+.feed li span[style]{min-width:0}
+
+.mfoot{flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:2px}
+.frow{grid-template-columns:repeat(3,max-content)}
+.frow select{grid-column:1/-1}
+.frow>*{justify-content:center}
+#mWrap{max-height:204px}
+#mWrap tr td,#mWrap tr th{height:40px;padding-top:0;padding-bottom:0}
+@media(max-width:600px){.frow{grid-template-columns:repeat(3,minmax(0,1fr))}.frow>.filebtn,.frow>button{padding:0 8px;font-size:13.5px}}
+
+.frow,.frow[class]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.frow select{grid-column:auto}
+.frow>.filebtn,.frow>button{width:100%;white-space:nowrap}
+@media(max-width:1180px){.fchips{flex-wrap:wrap;overflow:visible}}
+@media(max-width:900px){.navl{gap:4px}.navl a{padding:0 9px;min-height:40px}.side{gap:8px}.logo i{width:32px;height:32px}}
+@media(max-width:600px){.qa{grid-template-columns:repeat(2,minmax(0,1fr))}.qa a{padding:0 12px;font-size:13.5px;white-space:nowrap;min-width:0}.frow>.filebtn,.frow>button{padding:0 10px;font-size:14px}}
+@media(max-width:420px){.qa{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.g2{grid-template-columns:minmax(0,1fr)}}
+.top>div:first-child{flex:1 1 280px;min-width:0}
+
+#mList{max-width:none;width:100%}
+#v-tracker .tbar>.row:last-child{flex-wrap:nowrap}
+#tSearch{flex:1 1 160px;width:auto}
+@media(max-width:1180px){.datec{display:none}}
+
+.segw{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}
+#eAFuBox{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.5fr)}
+@media(max-width:600px){#eAFuBox{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -487,6 +549,8 @@ a.rib{text-decoration:none;color:var(--ink)}
   <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5M12 7v5l3 2"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
 </svg>
 <div class="shell">
@@ -571,7 +635,8 @@ a.rib{text-decoration:none;color:var(--ink)}
   <div class="tool glass">
     <div class="tl">
       <div class="step"><h3><span class="n">1</span>Recipients file</h3>
-        <div class="row"><label class="filebtn">Choose CSV…<input type="file" id="mFile" accept=".csv,text/csv"></label><button id="mSample">Use sample</button><select id="mList" aria-label="Use a saved list" class="vsel"></select><button id="mSave">Save as list</button><span class="note" id="mName"></span></div>
+        <div class="frow"><label class="filebtn">Choose CSV…<input type="file" id="mFile" accept=".csv,text/csv"></label><button id="mSample">Use sample</button><select id="mList" aria-label="Use a saved list"></select><button id="mSave">Save as list</button></div>
+        <p class="note fname" id="mName"></p>
         <div class="scroll" id="mWrap"><table id="mTbl"></table></div>
       </div>
       <div class="step"><h3><span class="n">2</span>What to send</h3>
@@ -1039,7 +1104,7 @@ function partsHTML(d,layout){
     else p.stories=G.map(([g,xs])=>hd(g)+xs.map(s=>`<div style="padding:12px 0;border-bottom:1px solid #e5e7eb"><div style="font-size:18px;font-weight:700;color:${D};margin-bottom:4px">${esc(s.title)}</div><div>${esc(s.body)}</div></div>`).join('')).join('');
   }else p.stories='';
   const ys=years(),ky=c?c.cur:(ys.includes(nCurY)?nCurY:ys[ys.length-1]),km=ky?yearMetrics(ky).filter(m=>!nOff.has(norm(m.k))).slice(0,4):[];
-  p.kpis=nSec.kpis&&km.length?`<div style="margin:16px 0 6px;font-size:13px;color:#475569">Key figures · ${esc(ky)}</div><table width="100%" style="border-collapse:separate;border-spacing:6px;margin:0 -6px"><tr>${km.map(m=>{const r=c&&c.rows.find(x=>norm(x.m)==norm(m.k));return`<td valign="top" style="background:${L};border-radius:10px;padding:12px"><div style="font-size:24px;font-weight:700;color:${D}">${esc(fv({m:m.k},m.v))}</div><div style="font-size:12.5px;color:#334155">${esc(m.k)}</div>${r?`<div style="font-size:12px;font-weight:700;color:${r.good===false?'#b91c1c':r.good?'#15803d':'#64748b'}">${esc(chg(r))} vs ${esc(c.last)}</div>`:''}</td>`}).join('')}</tr></table>`:'';
+  p.kpis=nSec.kpis&&km.length?`<div style="margin:16px 0 6px;font-size:13px;color:#475569">Key figures · ${esc(ky)}</div><table width="100%" style="border-collapse:separate;border-spacing:8px 0;margin:0 -8px;width:calc(100% + 16px);table-layout:fixed"><tr>${km.map(m=>{const r=c&&c.rows.find(x=>norm(x.m)==norm(m.k));return`<td valign="top" style="background:${L};border-radius:10px;padding:12px"><div style="font-size:24px;font-weight:700;color:${D}">${esc(fv({m:m.k},m.v))}</div><div style="font-size:12.5px;color:#334155">${esc(m.k)}</div>${r?`<div style="font-size:12px;font-weight:700;color:${r.good===false?'#b91c1c':r.good?'#15803d':'#64748b'}">${esc(chg(r))} vs ${esc(c.last)}</div>`:''}</td>`}).join('')}</tr></table>`:'';
   if(c&&nSec.table){const rows=c.rows.map(r=>{const mx=Math.max(Math.abs(r.a),Math.abs(r.b))||1,col=r.good===true?'#15803d':r.good===false?'#b91c1c':'#64748b',ar=r.d>0?'▲':r.d<0?'▼':'■';
       return`<tr><td style="padding:7px 6px;border-bottom:1px solid #e2e8f0">${esc(r.m)}<div style="height:5px;width:${Math.round(Math.abs(r.a)/mx*100)}%;background:#cbd5e1;border-radius:3px;margin-top:5px"></div><div style="height:5px;width:${Math.round(Math.abs(r.b)/mx*100)}%;background:${C};border-radius:3px;margin-top:2px"></div></td><td align="right" style="padding:7px 6px;border-bottom:1px solid #e2e8f0;color:#64748b;white-space:nowrap">${esc(fv(r,r.a))}</td><td align="right" style="padding:7px 6px;border-bottom:1px solid #e2e8f0;font-weight:700;white-space:nowrap">${esc(fv(r,r.b))}</td><td align="right" style="padding:7px 6px;border-bottom:1px solid #e2e8f0;color:${col};font-weight:700;white-space:nowrap">${ar} ${esc(chg(r))}</td></tr>`}).join('');
     const imp=c.rows.filter(r=>r.good===true).length;
@@ -1059,7 +1124,7 @@ function newsHTML(t,d){d=d||nDoc;if(!d)return'';
 }
 function nShow(){$('nOut').innerHTML=nOn&&nDoc?nBuild():`<div style="color:#56676a;padding:40px 22px;text-align:center"><p style="margin:0">Pick a template and press <b>Generate newsletter</b>.</p></div>`;$('nMeta').textContent=nOn?nName():''}
 function nRenderSrcs(){
-  $('nSrcs').innerHTML=(srcs.length||dfs.length)?srcs.map((s,i)=>`<div class="src ${s.off?'off':''}"><label class="inc" title="Include in newsletter"><input type="checkbox" data-on="${i}" ${s.off?'':'checked'} aria-label="Include ${esc(s.title)}"></label><span class="ic">${esc(s.type)}</span><div><b>${esc(s.title)}</b><small>${s.sec?esc(s.sec)+' · ':''}${esc(s.name)} · ${String(s.text).split(/\s+/).length} words</small></div><button class="sm" data-ed="${i}" aria-label="Edit ${esc(s.title)}">Edit</button><button class="sm" data-x="${i}" aria-label="Remove ${esc(s.name)}">Remove</button></div>`).join('')+dfs.map((d,i)=>`<div class="src data"><span class="ic">DATA</span><div><b>${esc(d.year)} figures</b><small>${esc(d.name)} · ${d.m.length} measures</small></div><button class="sm" data-dx="${i}" aria-label="Remove ${esc(d.name)}">Remove</button></div>`).join(''):'<div class="empty">Upload a ZIP of mails, PDFs, notes and data files to start.</div>';
+  $('nSrcs').innerHTML=(srcs.length||dfs.length)?srcs.map((s,i)=>`<div class="src ${s.off?'off':''}"><label class="inc" title="Include in newsletter"><input type="checkbox" data-on="${i}" ${s.off?'':'checked'} aria-label="Include ${esc(s.title)}"></label><span class="ic">${esc(s.type)}</span><div><b>${esc(s.title)}</b><small>${s.sec?esc(s.sec)+' · ':''}${esc(s.name)} · ${String(s.text).split(/\s+/).length} words</small></div><span class="sacts"><button class="icb" data-ed="${i}" title="Edit" aria-label="Edit ${esc(s.title)}"><svg width="16" height="16"><use href="#i-edit"/></svg></button><button class="icb" data-x="${i}" title="Remove" aria-label="Remove ${esc(s.name)}"><svg width="16" height="16"><use href="#i-trash"/></svg></button></span></div>`).join('')+dfs.map((d,i)=>`<div class="src data"><span class="ic">DATA</span><div><b>${esc(d.year)} figures</b><small>${esc(d.name)} · ${d.m.length} measures</small></div><span class="sacts"><button class="icb" data-dx="${i}" title="Remove" aria-label="Remove ${esc(d.name)}"><svg width="16" height="16"><use href="#i-trash"/></svg></button></span></div>`).join(''):'<div class="empty">Upload a ZIP of mails, PDFs, notes and data files to start.</div>';
   const on=srcs.filter(s=>!s.off).length;
   $('nCount').textContent=`${on} of ${srcs.length} stories selected · ${dfs.length} data file${dfs.length==1?'':'s'}${zipName?' · from '+zipName:''}`;
   nOptsR();
@@ -1368,8 +1433,8 @@ function tRender(){
 function tCard(t){const c=cd(t),ck=t.check||[],dn=ck.filter(x=>x.d).length,nz=unseen(t).length,run=!!t.runAt;
   return`<button class="task neu pri-${esc(t.pri||'Normal')} ${t.st=='done'?'done':''}" data-open="${t.id}" draggable="true" data-drag="${t.id}">
   <span class="trow"><b>${esc(t.title)}</b>${nz?'<span class="nz" title="You were nudged"><svg width="14" height="14"><use href="#i-bell"/></svg></span>':''}</span>
-  <span class="meta">${av(t.owner)}${esc(nm(t.owner))}${t.by!=t.owner?` <span class="from">from ${esc(nm(t.by))}</span>`:''}${t.pri!='Normal'?` · <span class="pl">${esc(t.pri)}</span>`:''}</span>
-  <span class="meta"><span class="tag ${c.c}" data-cd="${t.id}">${esc(c.t)}</span>${ck.length?`<span class="mini-i">✓ ${dn}/${ck.length}</span>`:''}${(t.notes||[]).filter(n=>!n.sys).length?`<span class="mini-i">${(t.notes||[]).filter(n=>!n.sys).length} update${(t.notes||[]).filter(n=>!n.sys).length==1?'':'s'}</span>`:''}${run?'<span class="mini-i run">● timer on</span>':''}</span></button>`}
+  <span class="meta">${av(t.owner)}${esc(nm(t.owner))}${t.by!=t.owner?` <span class="from">from ${esc(nm(t.by))}</span>`:''}</span>
+  <span class="meta"><span class="tag ${c.c}" data-cd="${t.id}">${esc(c.t)}</span>${t.pri!='Normal'?`<span class="tag pri-${esc(t.pri)}">${esc(t.pri)}</span>`:''}${ck.length?`<span class="mini-i">✓ ${dn}/${ck.length}</span>`:''}${(t.notes||[]).filter(n=>!n.sys).length?`<span class="mini-i">${(t.notes||[]).filter(n=>!n.sys).length} update${(t.notes||[]).filter(n=>!n.sys).length==1?'':'s'}</span>`:''}${run?'<span class="mini-i run">● timer on</span>':''}</span></button>`}
 /* modal */
 function tShow(id){tNew=false;tOpen=tasks.find(x=>x.id==id);if(!tOpen)return;
   let ch=false;(tOpen.nudges||[]).forEach(n=>{if(!n.seen&&tOpen.owner==me&&n.from!=me){n.seen=true;ch=true}});if(ch){tSave();tRender()}
