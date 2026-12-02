@@ -534,6 +534,20 @@ a.rib{text-decoration:none;color:var(--ink)}
 .segw{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}
 #eAFuBox{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.5fr)}
 @media(max-width:600px){#eAFuBox{grid-template-columns:minmax(0,1fr)}}
+
+/* templates from existing mails */
+.fromnote{margin:-2px 0 6px;padding:10px 12px;border-radius:12px;font-size:13.5px;line-height:1.5;background:light-dark(color-mix(in srgb,var(--t) 8%,#fff),#0f2e2b);border:1px solid light-dark(color-mix(in srgb,var(--t) 25%,#fff),#24433f)}
+.fromnote code{font-size:12.5px}.fromnote .sm{margin-top:6px}
+.lrow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.lrow .l{margin-bottom:6px}
+.linkb{min-height:auto;padding:0;border:0!important;background:none!important;box-shadow:none!important;color:var(--td);font-size:13px;font-weight:600}
+.linkb:hover{text-decoration:underline}
+.pkbox{max-width:620px;display:grid;gap:12px}
+.pkopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pko{display:flex;align-items:flex-start;gap:12px;text-align:left;padding:14px;min-height:auto;border-radius:14px;justify-content:flex-start;white-space:normal}
+.pko svg{flex:none;color:var(--td);margin-top:2px}.pko span{display:grid;gap:2px}.pko b{font-weight:600}.pko small{color:var(--mute);font-weight:400;font-size:12.5px}
+.pkl{max-height:300px;margin-top:8px}
+@media(max-width:600px){.pkopts{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -641,7 +655,7 @@ a.rib{text-decoration:none;color:var(--ink)}
       </div>
       <div class="step"><h3><span class="n">2</span>What to send</h3>
         <div class="seg" id="mType"><button class="on" data-k="mail">Mail</button><button data-k="meet">Meeting invite</button></div>
-        <label class="l" for="mTpl">Template</label><select id="mTpl"></select>
+        <div class="lrow"><label class="l" for="mTpl">Template</label><button class="linkb" id="mFromMail">Use an existing mail as template…</button></div><select id="mTpl"></select>
         <p class="note route" id="mRoute"></p>
         <label class="l" for="mSubj">Subject</label><input id="mSubj">
         <label class="l" for="mBody">Body</label><textarea id="mBody"></textarea>
@@ -768,7 +782,7 @@ Announcements,Mindfulness hour,"Starts in December, every first Friday..."</pre>
   <div class="adm" id="aTpl">
     <div class="panel glass">
       <h3>Template library</h3>
-      <div class="row"><label class="filebtn">Upload template…<input type="file" id="aUp" multiple accept=".txt,.html,.htm,.md,.json"></label><button id="aNew">New template</button></div>
+      <div class="row"><label class="filebtn">Upload template…<input type="file" id="aUp" multiple accept=".eml,.txt,.html,.htm,.md,.json"></label><button id="aNew">New template</button><button id="aFromMail">From an existing mail…</button></div>
       <div class="seg" id="aFilt" style="margin-top:14px"><button class="on" data-k="all">All</button><button data-k="mail">Mail</button><button data-k="meet">Meeting</button><button data-k="news">Newsletter</button></div>
       <input id="aSearch" placeholder="Search templates" aria-label="Search templates" style="margin-top:12px">
       <div class="tlist" id="aList"></div>
@@ -787,6 +801,7 @@ Your case is {Status}. Pending: {ActionPending}.</pre>
     </div>
     <div class="panel glass" id="aEd">
       <h3>Edit template</h3>
+      <div class="fromnote" id="eFrom" hidden></div>
       <div class="g2"><div><label class="l" for="eName">Name</label><input id="eName"></div><div><label class="l" for="eType">Type</label><select id="eType"><option value="mail">Mail</option><option value="meet">Meeting invite</option><option value="news">Newsletter format</option></select></div></div>
       <div id="eMailF">
         <div class="g2"><div><label class="l" for="eTo">To</label><input id="eTo" placeholder="{EmpEmail}"></div><div><label class="l" for="eCc">CC</label><input id="eCc" placeholder="{DMEmail};{SPOCEmail}"></div></div>
@@ -872,6 +887,20 @@ Your case is {Status}. Pending: {ActionPending}.</pre>
   <div class="g2"><div><label class="l" for="eAO">Owner</label><select id="eAO"></select></div><div style="display:flex;align-items:flex-end"><label class="check" style="margin:0 0 10px"><input type="checkbox" id="eAAct">Active</label></div></div>
   <div class="preview-runs" id="eAPrev"></div>
   <div class="row" style="justify-content:flex-end"><button id="auCancel">Cancel</button><button class="p" id="auSave">Save automation</button></div>
+</div></div>
+<div class="dialog" id="pkdlg" role="dialog" aria-modal="true" aria-labelledby="pkH"><div class="dbox glass mbox pkbox">
+  <div class="mdh"><div><h3 id="pkH">Template from an existing mail</h3><p class="note" style="margin:2px 0 0">The person's details (name, mail, action, due date…) become variables, so it works for everyone on the list.</p></div><button class="ib" id="pkX" aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div id="pkMain">
+    <div class="pkopts"><label class="filebtn pko"><svg width="20" height="20"><use href="#i-mail"/></svg><span><b>Upload a mail file</b><small>.eml saved from Outlook (File → Save As), or .txt</small></span><input type="file" id="pkEml" accept=".eml,.txt" multiple></label>
+    <button class="pko" id="pkPasteBtn"><svg width="20" height="20"><use href="#i-edit"/></svg><span><b>Paste a mail</b><small>Copy it from Outlook, headers included</small></span></button></div>
+    <label class="l" for="pkQ">Or pick a mail WorkDesk sent or scheduled</label><input id="pkQ" placeholder="Search by subject, person or address">
+    <div class="oblist pkl" id="pkL"></div>
+  </div>
+  <div id="pkPaste" hidden>
+    <label class="l" for="pkT" style="margin-top:0">Paste the mail</label>
+    <textarea id="pkT" style="min-height:240px" placeholder="From: Aashriha &lt;aashriha@company.com&gt;&#10;To: Anil Kumar &lt;anil.kumar@company.com&gt;&#10;Cc: Ravi &lt;ravi.dm@company.com&gt;&#10;Subject: Action pending: Submit access review form&#10;&#10;Hi Anil Kumar,&#10;..."></textarea>
+    <div class="row" style="justify-content:flex-end;margin-top:10px"><button id="pkBack">Back</button><button class="p" id="pkUse">Make template</button></div>
+  </div>
 </div></div>
 <div class="toast glass" id="toast"></div>
 
@@ -1273,7 +1302,7 @@ function obRender(){
 function obShow(id){const o=outbox.find(x=>x.id==id);if(!o)return;obOpen=o;
   $('mdT').textContent=o.type=='meet'?'Meeting invite':'Mail';$('mdSub').textContent=`${o.tpl}${o.name?' · '+o.name:''}`;
   $('mdMail').innerHTML=`<div class="mhd"><div><b>To</b><span>${esc(o.to)}</span></div><div><b>CC</b><span>${esc(o.cc||'—')}</span></div><div><b>When</b><span>${obTag(o)}</span></div><div class="subj">${esc(o.subject)}</div></div>${o.type=='meet'?`<div class="meet"><b>${esc(fmt(new Date(o.when)))} · ${esc(o.dur||'30 min')}</b><span>${esc(o.loc||'Microsoft Teams')}</span></div>`:''}<div class="mb">${clean(o.html)}</div>`;
-  $('mdAct').innerHTML=isUp(o)?'<button id="mdEdit">Edit</button><button id="mdCancel">Cancel</button><button id="mdNow" class="p">Send now</button>':o.st=='Cancelled'?'<button id="mdClose" class="p">Close</button>':`${o.type=='mail'?'<button id="mdFu">Send follow-up</button>':''}<button id="mdClose" class="p">Close</button>`;
+  $('mdAct').innerHTML=isUp(o)?'<button id="mdTpl">Save as template</button><button id="mdEdit">Edit</button><button id="mdCancel">Cancel</button><button id="mdNow" class="p">Send now</button>':o.st=='Cancelled'?'<button id="mdTpl">Save as template</button><button id="mdClose" class="p">Close</button>':`<button id="mdTpl">Save as template</button>${o.type=='mail'?'<button id="mdFu">Send follow-up</button>':''}<button id="mdClose" class="p">Close</button>`;
   $('mdlg').classList.add('open');$('mdX').focus()}
 const mdClose=()=>{$('mdlg').classList.remove('open');obOpen=null};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ob]');if(b)obShow(b.dataset.ob)});
@@ -1283,6 +1312,7 @@ $('mdAct').addEventListener('click',e=>{const o=obOpen;if(!o)return;
   if(e.target.id=='mdCancel'){o.st='Cancelled';log(`Cancelled "${o.subject}"`);obSave();mdClose();toast('Scheduled mailer cancelled')}
   if(e.target.id=='mdNow'){o.st=o.type=='meet'?'Invite':'Sent';o.when=Date.now();log(`Sent "${o.subject}" now`);obSave();mdClose();toast(o.type=='meet'?'Invite sent':'Mail sent')}
   if(e.target.id=='mdClose')mdClose();
+  if(e.target.id=='mdTpl'){mdClose();fromOutbox(o,'admin');toast('Template created from this mail')}
   if(e.target.id=='mdEdit'){const txt=String(o.html).replace(/<br\s*\/?>/gi,'\n').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'");
     $('mdMail').innerHTML=`<div class="edf"><label class="l" for="mdS">Subject</label><input id="mdS"><label class="l" for="mdW">Send at</label><input type="datetime-local" id="mdW"><label class="l" for="mdB">Body</label><textarea id="mdB" style="min-height:200px"></textarea></div>`;
     $('mdS').value=o.subject;$('mdB').value=txt;$('mdW').value=dtl(o.when);$('mdAct').innerHTML='<button id="mdBack">Cancel</button><button id="mdSave" class="p">Save changes</button>'}
@@ -1304,7 +1334,7 @@ function aRender(){
   $('aList').innerHTML=l.length?l.map(t=>{const u=usedVars(t);return`<button class="ti ${t.id==aSel?'on':''}" data-id="${esc(t.id)}"><span class="tih"><b>${esc(t.name)}</b><span class="tag m">${TN[t.type]}</span></span><small>${t.builtin?'Built-in format':u.length?esc(u.map(k=>'{'+k+'}').join(' ')):'No variables'}</small>${t.type!='news'?`<small>To ${esc(t.to||'—')}${t.when?` · when ${esc(t.when)}`:''}</small>`:''}</button>`}).join(''):'<div class="empty">No templates match.</div>';
   aEdit();
 }
-function aEdit(){
+function aEdit(){fromNote();
   const t=lib.find(x=>x.id==aSel);if(!t){$('aEd').hidden=true;return}$('aEd').hidden=false;
   $('eName').value=t.name;$('eType').value=t.type;$('eTo').value=t.to||'';$('eCc').value=t.cc||'';$('eWhen').value=t.when||'';$('eSubj').value=t.subject||'';$('eBody').value=t.body||'';
   const news=t.type=='news';$('eMailF').hidden=news;$('eBody').disabled=!!t.builtin;$('eBuiltin').hidden=!t.builtin;
@@ -1347,7 +1377,7 @@ $('eDup').addEventListener('click',()=>{const d=aDraft();const c={...d,id:newId(
 $('eDel').addEventListener('click',()=>{const t=lib.find(x=>x.id==aSel);if(!t||t.builtin)return;$('dlgT').textContent='Delete template';$('dlgMsg').textContent=`Delete "${t.name}"? Mailer and Newsletter will stop offering it.`;pending=()=>{lib=lib.filter(x=>x!=t);aSel=lib[0].id;saveLib();aRender();toast('Template deleted')};$('dlg').classList.add('open')});
 $('eUse').addEventListener('click',()=>{const t=lib.find(x=>x.id==aSel);if(t.type=='news'){nSel=t.id;nRenderTpls();nShow();location.hash='#newsletter';return}const want=t.type;if(mType!=want)document.querySelector(`#mType [data-k=${want}]`).click();mFillTpl(t.id);location.hash='#mailer'});
 $('aNew').addEventListener('click',()=>{const t={id:newId(),type:aFilt=='all'?'mail':aFilt,name:'New template',to:'{EmpEmail}',cc:'{DMEmail}',when:'',subject:'',body:''};if(t.type=='news'){t.to='';t.cc='';t.body=NEWS_HTML}lib.push(t);aSel=t.id;saveLib();aRender();$('eName').focus();$('eName').select()});
-$('aUp').addEventListener('change',async e=>{let n=0;for(const f of e.target.files){try{for(const t of parseTpl(f.name,await f.text())){t.id=newId();lib.push(t);aSel=t.id;n++}}catch(err){toast(`Couldn't read ${f.name}: ${err.message}`)}}e.target.value='';if(n){saveLib();aRender();log(`${n} template${n>1?'s':''} uploaded`);toast(`${n} template${n>1?'s':''} added`)}});
+$('aUp').addEventListener('change',async e=>{let n=0;for(const f of e.target.files){try{if(/\.eml$/i.test(f.name)){addFromMail(parseEml(await f.text()),f.name,null,'admin');n++;continue}for(const t of parseTpl(f.name,await f.text())){t.id=newId();lib.push(t);aSel=t.id;n++}}catch(err){toast(`Couldn't read ${f.name}: ${err.message}`)}}e.target.value='';if(n){saveLib();aRender();log(`${n} template${n>1?'s':''} uploaded`);toast(`${n} template${n>1?'s':''} added`)}});
 $('aReset').addEventListener('click',()=>{$('dlgT').textContent='Restore default templates';$('dlgMsg').textContent='Replace the library with the default templates? Uploaded and edited templates will be removed.';pending=()=>{lib=JSON.parse(JSON.stringify(LIB_DEF));aSel=lib[0].id;saveLib();aRender();toast('Defaults restored')};$('dlg').classList.add('open')});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-edit]');if(a){aSel=a.dataset.edit;aFilt='all';$('aFilt').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.k=='all'));aRender()}});
 seg('aTab',k=>{$('aTpl').hidden=k!='tpl';$('aVars').hidden=k!='vars'});
@@ -1382,6 +1412,74 @@ $('cFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;
 $('cSample').addEventListener('click',()=>cLoad(SAMPLE,'hr_cases_sample.csv'));
 $('cApply').addEventListener('click',()=>{if(!cHdr.length){toast('Upload a CSV first');return}mSet(mapRows([cHdr,...cData],cMapSel),cFileName);location.hash='#mailer';toast('File loaded in Mailer with your mapping')});
 
+/* ---------- TEMPLATES FROM EXISTING MAILS (.eml, pasted mail, WorkDesk mails) ---------- */
+function qpBytes(s){s=s.replace(/=\r?\n/g,'');const o=[];for(let i=0;i<s.length;i++){if(s[i]=='='&&/^[0-9A-F]{2}$/i.test(s.substr(i+1,2))){o.push(parseInt(s.substr(i+1,2),16));i+=2}else{const c=s.charCodeAt(i);if(c<128)o.push(c);else o.push(...new TextEncoder().encode(s[i]))}}return new Uint8Array(o)}
+const decWord=s=>String(s||'').replace(/=\?([^?]+)\?([BQ])\?([^?]*)\?=/gi,(m,cs,enc,t)=>{try{const b=enc.toUpperCase()=='B'?Uint8Array.from(atob(t),c=>c.charCodeAt(0)):qpBytes(t.replace(/_/g,' '));return new TextDecoder(cs).decode(b)}catch(e){return t}}).replace(/\?=\s+=\?/g,'');
+function mimePart(raw){const k=raw.search(/\r?\n\r?\n/);const hs=(k<0?raw:raw.slice(0,k)).replace(/\r?\n[ \t]+/g,' ');const body=k<0?'':raw.slice(k).replace(/^\r?\n\r?\n/,'');const H={};hs.split(/\r?\n/).forEach(l=>{const m=l.match(/^([\w-]+):\s*(.*)$/);if(m)H[m[1].toLowerCase()]=m[2]});return{H,body}}
+function mimeBody(p,depth=0){const ctRaw=p.H['content-type']||'text/plain',ct=ctRaw.toLowerCase(),te=(p.H['content-transfer-encoding']||'').toLowerCase();
+  if(ct.startsWith('multipart/')&&depth<6){const b=(ctRaw.match(/boundary="?([^";]+)"?/i)||[])[1];if(!b)return{};const r={};
+    p.body.split('--'+b).slice(1).filter(x=>!x.startsWith('--')).forEach(x=>{const y=mimeBody(mimePart(x.replace(/^\r?\n/,'')),depth+1);if(y.html&&!r.html)r.html=y.html;if(y.text&&!r.text)r.text=y.text});return r}
+  if(/attachment/i.test(p.H['content-disposition']||''))return{};
+  const cs=(ct.match(/charset="?([\w-]+)/)||[])[1]||'utf-8';let t=p.body;
+  try{if(te=='base64')t=new TextDecoder(cs).decode(Uint8Array.from(atob(p.body.replace(/\s+/g,'')),c=>c.charCodeAt(0)));else if(te=='quoted-printable')t=new TextDecoder(cs).decode(qpBytes(p.body))}catch(e){}
+  return ct.startsWith('text/html')?{html:t}:ct.startsWith('text/plain')?{text:t}:{}}
+const addrOnly=s=>(decWord(s).match(/[\w.+'-]+@[\w-]+(\.[\w-]+)+/g)||[]).join('; ');
+function parseEml(raw){const p=mimePart(raw),b=mimeBody(p);
+  let body=b.text||'';
+  if(b.html){const d=new DOMParser().parseFromString(b.html,'text/html');d.querySelectorAll('style,script,head,meta,title,o\\:p,xml').forEach(n=>n.remove());const h=clean((d.body?d.body.innerHTML:b.html).replace(/<!--[\s\S]*?-->/g,'')).trim();const plain=(d.body?d.body.textContent:'').trim();
+    body=/<(table|img|b|strong|ul|ol|a|i|em|span[^>]+style)\b/i.test(h)?h:(b.text||plain.replace(/\n{3,}/g,'\n\n'))}
+  return{subject:decWord(p.H.subject||''),to:addrOnly(p.H.to||''),cc:addrOnly(p.H.cc||''),from:decWord(p.H.from||''),body:body.replace(/\r/g,'').trim()}}
+function parsePasted(txt){const L=txt.replace(/\r/g,'').split('\n'),h={};let i=0;
+  for(;i<L.length;i++){const m=L[i].match(/^(From|Sent|Date|To|Cc|CC|Subject|Importance)\s*:\s*(.*)$/i);if(!m){if(!L[i].trim()&&Object.keys(h).length){i++;break}if(Object.keys(h).length)break;if(!L[i].trim())continue;break}h[m[1].toLowerCase()]=m[2].trim()}
+  return{subject:h.subject||'',to:addrOnly(h.to||''),cc:addrOnly(h.cc||''),from:h.from||'',body:L.slice(i).join('\n').trim()}}
+/* swap one person's real details for variables */
+function templatize(t,hint){
+  const vk=vars.map(v=>v.k),txt=[t.subject,t.body,t.to,t.cc].join(' '),low=txt.toLowerCase();
+  const cand=hint?[hint]:[...(lists||[]).flatMap(l=>l.rows||[]),...rows];
+  let best=null,bs=0;cand.forEach(r=>{let sc=0;Object.values(r).forEach(v=>{v=String(v||'').trim();if(v.length>=4&&low.includes(v.toLowerCase()))sc+=v.length});if(sc>bs){bs=sc;best=r}});
+  if(!best)return{t,rep:[],who:''};
+  const canon=k=>vk.find(x=>x.toLowerCase()==k)||k;
+  const pairs=Object.entries(best).map(([k,v])=>[String(v||'').trim(),canon(k)]).filter(([v,k])=>v.length>=3&&!/^sendtime$/i.test(k)&&!/^\d{1,3}$/.test(v)).sort((a,b)=>b[0].length-a[0].length);
+  const first=[];pairs.forEach(([v,k])=>{if(/name$/i.test(k)&&/\s/.test(v)){const f=v.split(/\s+/)[0];if(f.length>=3)first.push([f,k])}});
+  const rep=new Set(),reE=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const sub=s=>{const parts=String(s||'').split(/(\{\w+\})/);[...pairs,...first].forEach(([v,k])=>{const isMail=/@/.test(v),re=new RegExp(isMail?reE(v):`(^|[^\\w@.])${reE(v)}(?![\\w@])`,isMail?'gi':'g');
+      for(let i=0;i<parts.length;i+=2){const before=parts[i];parts[i]=isMail?parts[i].replace(re,'{'+k+'}'):parts[i].replace(re,(m,p)=>p+'{'+k+'}');if(parts[i]!==before)rep.add(k)}
+      const j=parts.join('');parts.length=0;parts.push(...j.split(/(\{\w+\})/))});return parts.join('')};
+  return{t:{...t,subject:sub(t.subject),body:sub(t.body),to:sub(t.to),cc:sub(t.cc)},rep:[...rep],who:best.empname||best.dmname||''};
+}
+const tplUndo={};
+function addFromMail(src,label,hint,where){
+  const orig={type:src.type||'mail',name:(src.subject||'Template from mail').replace(/^(re|fw|fwd):\s*/i,'').slice(0,60),to:src.to||'',cc:src.cc||'',when:'',subject:src.subject||'',body:src.body||''};
+  const r=templatize(orig,hint),t={...r.t,id:newId(),from:label};
+  if(!t.to)t.to='{EmpEmail}';
+  tplUndo[t.id]={orig:{...orig,id:t.id,from:label},rep:r.rep,who:r.who};
+  lib.push(t);saveLib();log(`${nm(me)} made template "${t.name}" from ${label}`);
+  if(where=='mailer'){if(mType!=(t.type=='meet'?'meet':'mail'))document.querySelector(`#mType [data-k=${t.type=='meet'?'meet':'mail'}]`).click();mFillTpl(t.id);toast(r.rep.length?`Template ready: ${r.rep.length} details became variables`:'Template ready')}
+  else{aSel=t.id;aFilt='all';$('aFilt').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.k=='all'));if(location.hash!='#admin')location.hash='#admin';$('aTab').querySelector('[data-k=tpl]').click();aRender()}
+  return t}
+function fromNote(){const t=lib.find(x=>x.id==aSel),u=t&&tplUndo[t.id],box=$('eFrom');if(!box)return;
+  if(!t||!t.from){box.hidden=true;return}box.hidden=false;
+  const fixed=[t.to,t.cc].join(';').split(/[;,]/).map(s=>s.trim()).filter(s=>s&&!/^\{\w+\}$/.test(s));
+  box.innerHTML=`<b>Made from ${esc(t.from)}.</b> ${u?(u.rep.length?`${u.rep.length} details${u.who?` of ${esc(u.who)}`:''} became variables: ${u.rep.map(k=>`<code>{${esc(k)}}</code>`).join(' ')}. Check the wording below.`:'No list details were found in it, so add variables where the text should change per person.'):''}${fixed.length?`<br><span class="warn">Fixed address${fixed.length>1?'es':''} ${esc(fixed.join(', '))}: every mail will go there. Swap in a variable if it should change per person.</span>`:''}${u?' <button class="sm" id="eUndo">Undo variables</button>':''}`}
+document.addEventListener('click',e=>{if(e.target.id=='eUndo'){const u=tplUndo[aSel];if(!u)return;const i=lib.findIndex(x=>x.id==aSel);lib[i]={...u.orig};delete tplUndo[aSel];saveLib();aRender();toast('Back to the original mail text')}});
+/* picker dialog */
+let pkWhere='admin';
+function pkOpen(where){pkWhere=where;$('pkPaste').hidden=true;$('pkMain').hidden=false;pkList();$('pkdlg').classList.add('open');setTimeout(()=>$('pkX').focus(),30)}
+function pkClose(){$('pkdlg').classList.remove('open')}
+function pkList(){const q=norm($('pkQ').value),l=outbox.filter(o=>o.st!='Cancelled'&&(!q||norm(o.subject+' '+o.to+' '+(o.name||'')).includes(q))).slice(0,40);
+  $('pkL').innerHTML=l.length?l.map(o=>`<button class="obi" data-pk="${esc(o.id)}"><span class="obic ${o.type=='meet'?'mt':''}"><svg width="18" height="18"><use href="${o.type=='meet'?'#i-cal':'#i-mail'}"/></svg></span><span class="obt"><b>${esc(o.subject)}</b><small>To ${esc(o.to)} · ${esc(o.tpl)}${o.name?' · '+esc(o.name):''}</small></span></button>`).join(''):'<div class="empty">No mails match.</div>'}
+function fromOutbox(o,where){const txt=String(o.html||'');const body=/<(table|img|b|strong|ul|ol|a)\b/i.test(txt)?txt:txt.replace(/<br\s*\/?>/gi,'\n').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'");
+  return addFromMail({type:o.type=='meet'?'meet':'mail',subject:o.subject,to:o.to,cc:o.cc,body},`the mail "${o.subject.slice(0,50)}"`,o.row||null,where)}
+$('pkX').addEventListener('click',pkClose);$('pkdlg').addEventListener('click',e=>{if(e.target.id=='pkdlg')pkClose()});
+$('pkQ').addEventListener('input',pkList);
+$('pkL').addEventListener('click',e=>{const b=e.target.closest('[data-pk]');if(!b)return;const o=outbox.find(x=>x.id==b.dataset.pk);if(o){pkClose();fromOutbox(o,pkWhere)}});
+$('pkEml').addEventListener('change',async e=>{let n=0;for(const f of e.target.files){try{const raw=await f.text();const m=/\.eml$/i.test(f.name)?parseEml(raw):parsePasted(raw);if(!m.body&&!m.subject)throw new Error('no mail text found');addFromMail(m,f.name,null,pkWhere);n++}catch(err){toast(`Couldn't read ${f.name}: ${err.message}`)}}e.target.value='';if(n)pkClose()});
+$('pkPasteBtn').addEventListener('click',()=>{$('pkMain').hidden=true;$('pkPaste').hidden=false;$('pkT').focus()});
+$('pkBack').addEventListener('click',()=>{$('pkPaste').hidden=true;$('pkMain').hidden=false});
+$('pkUse').addEventListener('click',()=>{const v=$('pkT').value.trim();if(!v){$('pkT').focus();return}const m=parsePasted(v);if(!m.subject)m.subject=m.body.split('\n')[0].slice(0,80);addFromMail(m,'a pasted mail',null,pkWhere);$('pkT').value='';pkClose()});
+$('aFromMail').addEventListener('click',()=>pkOpen('admin'));
+$('mFromMail').addEventListener('click',()=>pkOpen('mailer'));
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&$('pkdlg').classList.contains('open'))pkClose()});
 /* ---------- TRACKER ---------- */
 const P=[{id:'a',name:'Aashriha'},{id:'b',name:'Revati'}];
 const H=h=>{const d=new Date();d.setMinutes(0,0,0);d.setHours(d.getHours()+h);return d.getTime()};

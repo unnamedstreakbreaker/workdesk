@@ -53,6 +53,11 @@ Template {
 - Upload formats: `.txt/.md` with header lines (`Type:`, `Name:`, `To:`, `CC:`, `When:`, `Subject:`) then
   the body; `.json` (one template or a list); `.html` with `{Stories}` = newsletter format.
 - Newsletter format placeholders: `{Title} {Edition} {Period} {Intro} {Stories} {Comparison} {Closing} {Date}`.
+- Templates from existing mails: upload an `.eml` (MIME multipart, quoted-printable/base64, encoded headers), paste a mail copied
+  from Outlook (From/To/Cc/Subject lines), or pick any mail WorkDesk sent or scheduled. The person's values found in
+  the recipient lists (emails, full and first names, action, due date, status, IDs) are replaced with `{Variables}`;
+  matching is case-sensitive on word boundaries so ordinary words stay, and the change can be undone. Fixed
+  addresses left in To/CC are flagged.
 - Editor: variable chips, unknown-variable warning, live preview with a sample row, duplicate, delete,
   restore defaults.
 
